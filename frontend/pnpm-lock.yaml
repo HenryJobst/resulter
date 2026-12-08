@@ -18,7 +18,7 @@ overrides:
   lodash: '>=4.18.1'
   minimatch@^10.0.0: 11.0.9
   minimatch@^3.0.0: 11.0.10
-  minimatch@^5.0.0: 11.0.9
+  minimatch@^5.0.0: 11.0.10
   minimatch@^9.0.0: 11.0.10
   picomatch@^2.0.0: 4.0.7
   picomatch@^4.0.0: 4.0.7
@@ -7291,7 +7291,7 @@ snapshots:
   '@intlify/vue-i18n-extensions@9.1.0(@intlify/shared@11.4.25)(vue-i18n@11.4.25(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@babel/parser': 7.29.13
-      '@vue/compiler-dom': 3.5.46
+      '@vue/compiler-dom': 3.5.47
     optionalDependencies:
       '@intlify/shared': 11.4.25
       vue: 3.5.47(typescript@6.0.3)

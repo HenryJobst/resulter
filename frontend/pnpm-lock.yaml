@@ -16,7 +16,7 @@ overrides:
   follow-redirects: '>=1.16.2'
   glob: '>=10.5.0'
   lodash: '>=4.18.1'
-  minimatch@^10.0.0: 11.0.9
+  minimatch@^10.0.0: 11.0.10
   minimatch@^3.0.0: 11.0.10
   minimatch@^5.0.0: 11.0.9
   minimatch@^9.0.0: 11.0.10
@@ -4761,6 +4761,10 @@ packages:
     resolution: {integrity: sha512-OqbOk5oEQeAZ8WXWydlu9HJjz9WVdEIvamMCcXmuqUYjTknH/sqsWvhQ3vgwKFRR1HpjvNBKQ37nbJgYzGqGcg==}
     engines: {node: '>=6'}
 
+  minimatch@11.0.10:
+    resolution: {integrity: sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==}
+    engines: {node: 20 || >=22}
+
   minimatch@11.0.9:
     resolution: {integrity: sha512-KCFkfyjqerNlSstjlhIGNXIKZGA/6O4V4RlhZ+Dsr621SPPw0mzlypE9D9ZOoPiVefHID+j7/XuMMlqfD/F60Q==}
     engines: {node: 20 || >=22}
@@ -7291,7 +7295,7 @@ snapshots:
   '@intlify/vue-i18n-extensions@9.1.0(@intlify/shared@11.4.25)(vue-i18n@11.4.25(vue@3.5.47(typescript@6.0.3)))(vue@3.5.47(typescript@6.0.3))':
     dependencies:
       '@babel/parser': 7.29.13
-      '@vue/compiler-dom': 3.5.46
+      '@vue/compiler-dom': 3.5.47
     optionalDependencies:
       '@intlify/shared': 11.4.25
       vue: 3.5.47(typescript@6.0.3)
@@ -7423,7 +7427,7 @@ snapshots:
       '@zkochan/js-yaml': 0.0.7
       ejs: 5.0.1
       enquirer: 2.3.6
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       nx: 23.3.0
       semver: 7.8.5
       tslib: 2.8.1
@@ -7517,7 +7521,7 @@ snapshots:
       '@nx/devkit': 22.7.5(nx@23.3.0)
       '@nx/eslint': 22.7.5(@babel/traverse@7.29.7(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(nx@23.3.0)(supports-color@7.2.0)
       '@nx/js': 22.7.5(@babel/traverse@7.29.7(supports-color@7.2.0))(nx@23.3.0)(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       tslib: 2.8.1
     optionalDependencies:
       '@playwright/test': 1.65.2
@@ -8427,7 +8431,7 @@ snapshots:
       '@typescript-eslint/types': 8.62.0
       '@typescript-eslint/visitor-keys': 8.62.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -8442,7 +8446,7 @@ snapshots:
       '@typescript-eslint/types': 8.69.0
       '@typescript-eslint/visitor-keys': 8.69.0
       debug: 4.4.3(supports-color@7.2.0)
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -9573,7 +9577,7 @@ snapshots:
     dependencies:
       '@one-ini/wasm': 0.2.1
       commander: 14.0.3
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       semver: 7.8.5
 
   ejs@5.0.1: {}
@@ -10953,6 +10957,11 @@ snapshots:
 
   mimic-fn@2.1.0: {}
 
+  minimatch@11.0.10:
+    dependencies:
+      '@isaacs/nonrecursive-glob-match': 1.1.0
+      brace-expansion: 5.0.12
+
   minimatch@11.0.9:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.0
@@ -11088,7 +11097,7 @@ snapshots:
       lines-and-columns: 2.0.3
       log-symbols: 4.1.0
       mimic-fn: 2.1.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       minimist: 1.2.8
       npm-run-path: 4.0.1
       once: 1.4.0
@@ -12164,7 +12173,7 @@ snapshots:
       cli-table3: 0.6.5
       html-tags: 5.1.0
       magic-regexp: 0.10.0
-      minimatch: 11.0.9
+      minimatch: 11.0.10
       yargs: 18.2.0
 
   vue-pdf-embed@2.1.7(vue@3.5.47(typescript@6.0.3)):

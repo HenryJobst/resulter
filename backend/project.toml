@@ -4,7 +4,7 @@ schema-version = "0.2"
 [build]
 [[build.env]]
 name = "BP_JVM_VERSION"
-value = "21"
+value = "25"
 
 [[launch.env]]
 name = "LANG"

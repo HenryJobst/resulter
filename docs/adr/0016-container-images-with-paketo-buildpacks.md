@@ -18,7 +18,7 @@ advantages over custom Dockerfiles.
 ## Decision
 
 1. **Images are built with `pack` and the builder `paketobuildpacks/builder-jammy-base`.**
-   - Backend: buildpack `paketo-buildpacks/java`, Java 21 (`BP_JVM_VERSION`); the
+   - Backend: buildpack `paketo-buildpacks/java`, Java 25 (`BP_JVM_VERSION`); the
      JAR is built beforehand with Maven (`./mvnw clean install -Dmaven.test.skip=true`) to avoid
      permission problems when building from source.
    - Frontend: it is built locally with pnpm; the buildpack

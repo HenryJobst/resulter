@@ -50,7 +50,7 @@ Zwischenzeiten und erstellt Urkunden für jede Teilnehmerin und jeden Teilnehmer
 
 | Art | Randbedingung | Konsequenz |
 | --- | --- | --- |
-| Technisch | Java 21, Spring Boot 4.2, Maven | der Build nutzt den Maven-Wrapper und das Parent-POM `resulter-parent` |
+| Technisch | Java 25, Spring Boot 4.2, Maven | der Build nutzt den Maven-Wrapper und das Parent-POM `resulter-parent` |
 | Technisch | Spring Boot 4 nutzt Jackson 3 (`tools.jackson.*`) | neuer JSON-Code darf `com.fasterxml.jackson.*` nicht importieren |
 | Technisch | Vue 3, TypeScript, Vite, pnpm, Nx | Frontend-Befehle laufen über `pnpm` in `frontend/` |
 | Technisch | PostgreSQL im Betrieb, H2 für Läufe ohne Server | Schemaänderungen nur über Liquibase, kein datenbankspezifisches SQL ohne Absicherung |
@@ -293,7 +293,7 @@ Siehe [ADR 0005](adr/0005-e2e-database-isolation.de.md).
 flowchart LR
     BROWSER["Browser"] --> PROXY["Reverse Proxy"]
     PROXY --> FE["Frontend-Container<br/>nginx mit dist/"]
-    PROXY --> BE["Backend-Container<br/>Java 21"]
+    PROXY --> BE["Backend-Container<br/>Java 25"]
     BE --> DB[("PostgreSQL")]
     BE --> KC["Keycloak"]
     PROM["Prometheus"] --> BE
@@ -319,9 +319,9 @@ flowchart LR
 | Knoten | Artefakt | Braucht |
 | --- | --- | --- |
 | Frontend-Container | Image `<repository>/frontend`, statische Dateien aus `dist/`, `default.conf` | den Reverse Proxy davor |
-| Backend-Container | Image `<repository>/backend`, Java 21 | PostgreSQL, Keycloak, ein beschreibbares Medienverzeichnis, Umgebungsvariablen |
+| Backend-Container | Image `<repository>/backend`, Java 25 | PostgreSQL, Keycloak, ein beschreibbares Medienverzeichnis, Umgebungsvariablen |
 | Datenbank | PostgreSQL 16, Volume für die Daten | Liquibase läuft beim Start des Backends |
-| Entwicklungsrechner | `compose.yml`, Maven-Wrapper, pnpm | Docker, Java 21, Node.js |
+| Entwicklungsrechner | `compose.yml`, Maven-Wrapper, pnpm | Docker, Java 25, Node.js |
 | Testlauf | Backend mit Profil `e2e-frontend-tests`, Testcontainers | Docker |
 
 ## 8. Querschnittliche Konzepte

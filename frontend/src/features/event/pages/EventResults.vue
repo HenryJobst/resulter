@@ -9,6 +9,7 @@ import type { ResultListIdPersonResults } from '@/features/event/model/result_li
 import { useQueries, useQuery, useQueryClient } from '@tanstack/vue-query'
 import moment from 'moment/min/moment-with-locales'
 import Button from 'openvue/button'
+import Message from 'openvue/message'
 import Panel from 'openvue/panel'
 import Tree from 'openvue/tree'
 import { computed, nextTick, ref, watch } from 'vue'
@@ -124,16 +125,16 @@ function formatCreateTime(date: Date | string, locale: Ref<Locale>) {
     })
 }
 
+// a result list can be empty, so there may be no person to take the number from
+function raceNumberOf(resultList: ResultList): number {
+    return resultList.classResults.flatMap(c => c.personResults)[0]?.raceNumber ?? 0
+}
+
 const hasMultipleRaces = computed(() => {
     const resultLists = eventResultsQuery.data.value?.resultLists ?? []
     const nonZeroRaceIds = new Set<number>()
     for (const rl of resultLists) {
-        const raceNum = rl.classResults
-            .flatMap((c: ClassResult) => c.personResults)
-            .flatMap(pr => pr.raceNumber)
-            .reduce((a: string) => a)
-            .toString()
-        if (raceNum !== '0') {
+        if (raceNumberOf(rl) !== 0) {
             nonZeroRaceIds.add(rl.raceId)
         }
     }
@@ -145,33 +146,20 @@ function getResultListLabel(resultList: ResultList) {
         return ''
     }
 
-    const names = raceQuery.data?.value
-        .filter(r => r.id === resultList.raceId)
-        .map(r => r.name)
-    let name = raceQuery.data?.value.find(r => r.id === resultList.raceId)?.name
-    const manyRacesExists = names?.length ?? 0 > 1
-    if (!name || manyRacesExists) {
-        const raceNumber = resultList.classResults
-            .flatMap(c => c.personResults)
-            .flatMap(pr => pr.raceNumber)
-            .reduce(a => a)
-            .toString()
-        if (raceNumber !== '0') {
-            const nameAddition = t('labels.race_number', {
-                raceNumber,
-            })
-            if (name) {
-                name = `${name} - ${nameAddition}`
-            }
-            else {
-                name = nameAddition
-            }
-        }
-        else {
-            name = hasMultipleRaces.value
-                ? t('labels.overall')
-                : t('labels.championship_ranking')
-        }
+    let name = raceQuery.data.value.find(r => r.id === resultList.raceId)?.name
+    const raceNumber = raceNumberOf(resultList)
+    if (raceNumber !== 0) {
+        const nameAddition = t('labels.race_number', {
+            raceNumber: raceNumber.toString(),
+        })
+        name = name
+            ? `${name} - ${nameAddition}`
+            : nameAddition
+    }
+    else if (!name) {
+        name = hasMultipleRaces.value
+            ? t('labels.overall')
+            : t('labels.championship_ranking')
     }
     return `${(name
         ? `${name}, `
@@ -197,11 +185,7 @@ function createResultListTreeNodes(
             ? resultListCupScoreLists.filter(x => x.status === 'COMPLETE')
             : undefined
 
-        // Extract race number for analysis button visibility
-        const raceNumber = resultList.classResults
-            .flatMap(c => c.personResults)
-            .flatMap(pr => pr.raceNumber)
-            .reduce(a => a)
+        const raceNumber = raceNumberOf(resultList)
 
         treeNodes.push({
             key: resultList.id.toString(),
@@ -290,11 +274,11 @@ function createClassResultTreeNodes(
 
     return classResults.map(
         (classResult): TreeNode => ({
-            key: `${classResult.shortName}-key`,
+            key: `${resultListId}-${classResult.shortName}-key`,
             label: getClassResultLabel(classResult),
             children: [
                 {
-                    key: `${classResult.shortName}-table`,
+                    key: `${resultListId}-${classResult.shortName}-table`,
                     data: getPersonResults(
                         resultListId,
                         classResult,
@@ -334,11 +318,7 @@ const resultListsWithData = computed(() => {
             ? cupScoreList.filter(x => x.status === 'COMPLETE')
             : undefined
 
-        // Extract race number
-        const raceNumber = resultList.classResults
-            .flatMap(c => c.personResults)
-            .flatMap(pr => pr.raceNumber)
-            .reduce(a => a)
+        const raceNumber = raceNumberOf(resultList)
 
         return {
             resultList,
@@ -479,8 +459,8 @@ async function expandTreeToClass(resultListId: number, classShortName: string) {
 
     // Expandiere Tree für ClassResults
     const path = [
-        `${classShortName}-key`,
-        `${classShortName}-table`,
+        `${resultListId}-${classShortName}-key`,
+        `${resultListId}-${classShortName}-table`,
     ]
 
     for (const key of path) {
@@ -711,13 +691,22 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
                     @click="navigateToList"
                 />
                 <h1 class="text-2xl sm:text-3xl font-bold ml-2 min-w-0 break-words">
-                    {{ event?.name }} - {{ t('labels.results', 2) }}
+                    {{ event?.name ? `${event.name} - ` : '' }}{{ t('labels.results', 2) }}
                 </h1>
             </div>
         </div>
 
         <span v-if="eventResultsQuery.status.value === 'pending'">{{ t('messages.loading') }}</span>
-        <div v-else-if="eventResultsQuery.data && eventId" class="card flex justify-content-start">
+        <Message v-else-if="eventResultsQuery.isError.value && !eventResultsQuery.data.value" severity="error" :closable="false">
+            <div class="flex flex-wrap items-center gap-3">
+                <span>{{ t('messages.results_load_failed') }}</span>
+                <Button :label="t('labels.reload')" icon="pi pi-refresh" severity="secondary" outlined @click="eventResultsQuery.refetch()" />
+            </div>
+        </Message>
+        <p v-else-if="!eventId">
+            {{ t('messages.no_results') }}
+        </p>
+        <div v-else class="card flex justify-content-start">
             <div class="flex flex-col grow w-full">
                 <!-- ResultLists als Panels -->
                 <div class="flex flex-col gap-4 mt-4">
@@ -841,7 +830,7 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
                     class="mt-2 font-italic"
                 >
                     <Panel
-                        v-if="eventCertificateStatsQuery.data.value?.stats.length ?? 0 > 0"
+                        v-if="eventCertificateStatsQuery.data.value?.stats.length"
                         :header="
                             t('labels.certificate_stats', {
                                 count: eventCertificateStatsQuery.data.value?.stats.length ?? 0,

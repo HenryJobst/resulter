@@ -273,6 +273,8 @@
         "U": "U"
     },
     "messages": {
+        "results_load_failed": "Die Ergebnisse konnten nicht geladen werden.",
+        "no_results": "Zu diesem Wettkampf gibt es keine Ergebnisse.",
         "new_cup": "Neuer Cup",
         "edit_cup": "Cup mit id {id} bearbeiten",
         "new_event": "Neuer Wettkampf",

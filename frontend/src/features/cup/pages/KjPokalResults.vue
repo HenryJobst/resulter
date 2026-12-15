@@ -227,7 +227,10 @@ function navigateToPersonResult(
 
     const resolvedRoute = router.resolve({
         name: 'event-results',
-        params: { id: eventId.toString(), locale: currentRoute.params.locale as string },
+        params: {
+            id: eventId.toString(),
+            locale: currentRoute.params.locale as string,
+        },
         query,
     })
 
@@ -303,10 +306,10 @@ function navigateToPersonResult(
                 </p>
             </div>
 
-            <div v-else class="overflow-x-auto">
+            <div v-else class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
                 <table class="table-fixed divide-y divide-adaptive text-sm" style="width: auto;">
                     <colgroup>
-                        <col style="width: 350px;">
+                        <col class="w-[12rem] sm:w-[350px]">
                         <col style="width: 80px;">
                         <col v-for="(_cs, index) in props.eventRacesCupScores" :key="index" style="width: 50px;">
                     </colgroup>
@@ -412,7 +415,7 @@ function navigateToPersonResult(
                                 Lauf {{ index + 1 }}
                             </h4>
                         </div>
-                        <div class="overflow-x-auto">
+                        <div class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
                             <table class="min-w-full">
                                 <thead class="bg-adaptive-secondary border-b-2 border-adaptive-strong">
                                     <tr>

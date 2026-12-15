@@ -39,9 +39,13 @@ const expandedPanels = ref<Record<number, boolean>>({})
 
 // Query-Parameter für Deep-Linking
 const deepLinkParams = computed(() => ({
-    resultListId: route.query.resultListId ? Number(route.query.resultListId) : undefined,
+    resultListId: route.query.resultListId
+        ? Number(route.query.resultListId)
+        : undefined,
     classShortName: route.query.classShortName as string | undefined,
-    personId: route.query.personId ? Number(route.query.personId) : undefined,
+    personId: route.query.personId
+        ? Number(route.query.personId)
+        : undefined,
 }))
 
 const eventResultsQuery = useQuery({
@@ -51,7 +55,9 @@ const eventResultsQuery = useQuery({
 
 const eventId = computed(() => {
     const resultLists = eventResultsQuery.data.value?.resultLists
-    return Array.isArray(resultLists) && resultLists.length > 0 ? resultLists[0]!.eventId : undefined
+    return Array.isArray(resultLists) && resultLists.length > 0
+        ? resultLists[0]!.eventId
+        : undefined
 })
 
 const enabled = computed(() => {
@@ -106,7 +112,9 @@ const cupPointsLoading = computed(() => cupPointsQueries.value.some(query => que
 const queryClient = useQueryClient()
 
 function invalidateCupPointsQuery(resultListId: number) {
-    queryClient.invalidateQueries({ queryKey: ['cupScoreLists', resultListId] })
+    queryClient.invalidateQueries({
+        queryKey: ['cupScoreLists', resultListId],
+    })
 }
 
 function formatCreateTime(date: Date | string, locale: Ref<Locale>) {
@@ -160,10 +168,14 @@ function getResultListLabel(resultList: ResultList) {
             }
         }
         else {
-            name = hasMultipleRaces.value ? t('labels.overall') : t('labels.championship_ranking')
+            name = hasMultipleRaces.value
+                ? t('labels.overall')
+                : t('labels.championship_ranking')
         }
     }
-    return `${(name ? `${name}, ` : '') + t('labels.created')} ${formatCreateTime(resultList.createTime, locale).value}`
+    return `${(name
+        ? `${name}, `
+        : '') + t('labels.created')} ${formatCreateTime(resultList.createTime, locale).value}`
 }
 
 function createResultListTreeNodes(
@@ -554,7 +566,10 @@ function calculate(result_list_id: number) {
 }
 
 function navigateToList() {
-    router.replace({ name: 'event-list', params: { locale: route.params.locale as string } })
+    router.replace({
+        name: 'event-list',
+        params: { locale: route.params.locale as string },
+    })
 }
 
 function navigateToSplitTimeAnalysis(resultListId: number) {
@@ -572,7 +587,10 @@ function navigateToSplitTimeAnalysis(resultListId: number) {
 
     router.push({
         name: 'split-time-analysis',
-        params: { locale: route.params.locale as string, resultListId: resultListId.toString() },
+        params: {
+            locale: route.params.locale as string,
+            resultListId: resultListId.toString(),
+        },
         query: {
             eventName: eventQuery.data.value?.name || '',
             resultListLabel,
@@ -681,7 +699,7 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
 </script>
 
 <template>
-    <div class="event-results p-4">
+    <div class="event-results sm:p-4">
         <div class="mb-4">
             <div class="flex items-center">
                 <Button
@@ -692,7 +710,7 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
                     text
                     @click="navigateToList"
                 />
-                <h1 class="text-3xl font-bold ml-2">
+                <h1 class="text-2xl sm:text-3xl font-bold ml-2 min-w-0 break-words">
                     {{ event?.name }} - {{ t('labels.results', 2) }}
                 </h1>
             </div>
@@ -708,14 +726,14 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
                         :key="item.resultList.id"
                         v-model:collapsed="expandedPanels[item.resultList.id]"
                         toggleable
-                        class="card-hover"
+                        class="card-hover result-panel"
                     >
                         <template #header>
-                            <div class="flex flex-row justify-content-between w-full align-items-center pr-4">
+                            <div class="flex flex-row flex-wrap gap-2 justify-content-between w-full align-items-center sm:pr-4">
                                 <div class="text-base font-semibold text-adaptive">
                                     {{ item.label }}
                                 </div>
-                                <div class="flex gap-1 ml-4">
+                                <div class="flex flex-wrap gap-1 sm:ml-4">
                                     <!-- Admin Action: Calculate -->
                                     <Button
                                         v-if="authStore.isAdmin && item.resultList.isCupScoreAvailable"
@@ -842,6 +860,33 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
 </template>
 
 <style scoped>
+/* the table is a size container, so its leaf label must take the row's width instead of the content's */
+.result-panel :deep(.p-tree-node-leaf > .p-tree-node-content > .p-tree-node-label) {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Phones: the nested panel and tree padding would leave the result table half the screen */
+@media (max-width: 639px) {
+    .result-panel :deep(.p-panel-content),
+    .result-panel :deep(.p-tree) {
+        padding-inline: 0.25rem;
+    }
+
+    .result-panel :deep(.p-tree-node-children) {
+        padding-inline-start: 0;
+    }
+
+    /* the table sits in a leaf node: drop its toggle spacer and let it scroll instead of overflowing */
+    .result-panel :deep(.p-tree-node-leaf > .p-tree-node-content) {
+        padding-inline: 0;
+    }
+
+    .result-panel :deep(.p-tree-node-leaf > .p-tree-node-content > .p-tree-node-toggle-button) {
+        display: none;
+    }
+}
+
 /* Dark Mode Support */
 @media (prefers-color-scheme: dark) {
     h2, h3 {

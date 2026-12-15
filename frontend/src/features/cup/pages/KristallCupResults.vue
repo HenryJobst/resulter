@@ -4,12 +4,15 @@ import type { OrganisationScore } from '@/features/cup/model/organisation_score'
 import type { PersonWithScore } from '@/features/cup/model/person_with_score'
 import type { RaceOrganisationGroupedCupScore } from '@/features/cup/model/race_organisation_grouped_cup_score'
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
     cupName: string
     eventRacesCupScores: EventRacesCupScore[]
     overallScores: OrganisationScore[]
 }>()
+
+const { t } = useI18n()
 
 const allClassShortNames = computed(() => {
     const classNames = props.overallScores.flatMap(orgScore =>
@@ -23,18 +26,24 @@ function findOrganisationScore(org: OrganisationScore, raceCupScores: RaceOrgani
         os => os.organisation.id === org.organisation.id,
     )
     const score = entry?.score ?? 0.0
-    return score !== 0.0 ? score.toString() : ''
+    return score !== 0.0
+        ? score.toString()
+        : ''
 }
 
 function getTotalScoreByClass(scores: PersonWithScore[], targetClassShortName: string): string {
     const score = scores
         .filter(person => person.classShortName === targetClassShortName)
         .reduce((total, person) => total + person.score, 0)
-    return score > 0 ? score.toString() : ''
+    return score > 0
+        ? score.toString()
+        : ''
 }
 
 function calculateRanks(scores: OrganisationScore[]): { org: OrganisationScore, rank: number }[] {
-    const sortedScores = [...scores.filter(org => org.organisation.shortName !== 'ohne Verein')].sort((a, b) => {
+    const sortedScores = [
+        ...scores.filter(org => org.organisation.shortName !== 'ohne Verein'),
+    ].sort((a, b) => {
         if (b.score !== a.score) {
             return b.score - a.score
         }
@@ -94,7 +103,7 @@ function getRankBadgeClass(rank: number): string {
                 </p>
             </div>
 
-            <div v-else class="overflow-x-auto">
+            <div v-else class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
                 <table class="min-w-full text-xs">
                     <thead class="bg-adaptive-secondary border-b-2 border-adaptive-strong">
                         <tr>

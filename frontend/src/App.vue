@@ -26,9 +26,15 @@ const sidebarCollapsed = ref(false)
 function mergePrimeVueLocale(base: any, override: any) {
     if (!base)
         return override
-    const result = { ...base, ...override }
+    const result = {
+        ...base,
+        ...override,
+    }
     if (base.aria || override?.aria) {
-        result.aria = { ...(base.aria || {}), ...(override?.aria || {}) }
+        result.aria = {
+            ...(base.aria || {}),
+            ...(override?.aria || {}),
+        }
     }
     return result
 }
@@ -42,6 +48,10 @@ onMounted(() => {
     const savedSidebarState = localStorage.getItem('sidebarCollapsed')
     if (savedSidebarState !== null) {
         sidebarCollapsed.value = savedSidebarState === 'true'
+    }
+    else {
+        // on phones the open sidebar would leave only a sliver for the content
+        sidebarCollapsed.value = window.matchMedia?.('(max-width: 767px)').matches ?? false
     }
 })
 
@@ -64,11 +74,17 @@ async function switchPrimeVueLocale(locale: string) {
 }
 
 function showImprint() {
-    router.push({ name: 'imprint-page', params: { locale: currentLocale.value } })
+    router.push({
+        name: 'imprint-page',
+        params: { locale: currentLocale.value },
+    })
 }
 
 function showPrivacy() {
-    router.push({ name: 'privacy-page', params: { locale: currentLocale.value } })
+    router.push({
+        name: 'privacy-page',
+        params: { locale: currentLocale.value },
+    })
 }
 
 function toggleSidebar() {
@@ -124,7 +140,7 @@ function setDetails(details: string) {
             />
 
             <!-- Main Content -->
-            <main id="main-content" class="flex-1 min-w-0 p-6 min-h-screen bg-adaptive overflow-x-clip">
+            <main id="main-content" class="flex-1 min-w-0 px-3 py-4 sm:p-6 min-h-screen bg-adaptive overflow-x-clip">
                 <Toast position="top-right">
                     <template #message="slotProps">
                         <div class="flex flex-column flex-auto">

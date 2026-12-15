@@ -122,7 +122,7 @@ function formatDecimal(value: number): string {
                 {{ t('cupStatistics.organisationTable.title') }}
             </h2>
         </div>
-        <div class="overflow-x-auto">
+        <div class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
             <table class="min-w-full text-sm">
                 <thead class="bg-adaptive-secondary border-b-2 border-adaptive-strong">
                     <tr>

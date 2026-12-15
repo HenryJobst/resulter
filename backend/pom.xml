@@ -15,7 +15,7 @@
     <name>resulter-api</name>
     <description>Backend for resulter web app</description>
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <annotations.version>26.1.0</annotations.version>
         <archunit.version>1.5.1</archunit.version>
         <build-helper-maven-plugin.version>3.9.0</build-helper-maven-plugin.version>

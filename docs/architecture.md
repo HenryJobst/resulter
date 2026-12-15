@@ -50,7 +50,7 @@ certificates for every participant of an event.
 
 | Kind | Constraint | Consequence |
 | --- | --- | --- |
-| Technical | Java 21, Spring Boot 4.2, Maven | the build uses the Maven wrapper and the parent POM `resulter-parent` |
+| Technical | Java 25, Spring Boot 4.2, Maven | the build uses the Maven wrapper and the parent POM `resulter-parent` |
 | Technical | Spring Boot 4 uses Jackson 3 (`tools.jackson.*`) | new JSON code must not import `com.fasterxml.jackson.*` |
 | Technical | Vue 3, TypeScript, Vite, pnpm, Nx | frontend commands run through `pnpm` in `frontend/` |
 | Technical | PostgreSQL in production, H2 for runs without a server | schema changes only through Liquibase, no database-specific SQL without a guard |
@@ -293,7 +293,7 @@ See [ADR 0005](adr/0005-e2e-database-isolation.md).
 flowchart LR
     BROWSER["Browser"] --> PROXY["Reverse proxy"]
     PROXY --> FE["Frontend container<br/>nginx with dist/"]
-    PROXY --> BE["Backend container<br/>Java 21"]
+    PROXY --> BE["Backend container<br/>Java 25"]
     BE --> DB[("PostgreSQL")]
     BE --> KC["Keycloak"]
     PROM["Prometheus"] --> BE
@@ -319,9 +319,9 @@ flowchart LR
 | Node | Artefact | Needs |
 | --- | --- | --- |
 | Frontend container | image `<repository>/frontend`, static files from `dist/`, `default.conf` | the reverse proxy in front of it |
-| Backend container | image `<repository>/backend`, Java 21 | PostgreSQL, Keycloak, a writable media directory, environment variables |
+| Backend container | image `<repository>/backend`, Java 25 | PostgreSQL, Keycloak, a writable media directory, environment variables |
 | Database | PostgreSQL 16, volume for the data | Liquibase runs at backend start |
-| Developer machine | `compose.yml`, Maven wrapper, pnpm | Docker, Java 21, Node.js |
+| Developer machine | `compose.yml`, Maven wrapper, pnpm | Docker, Java 25, Node.js |
 | Test run | backend with profile `e2e-frontend-tests`, Testcontainers | Docker |
 
 ## 8. Cross-cutting Concepts

@@ -29,7 +29,9 @@ const cupQuery = useQuery({
 })
 
 const cups = computed((): Cup[] => {
-    const allCupIds = props.data?.cupScoreLists ? props.data.cupScoreLists.map(x => x.cupId) : []
+    const allCupIds = props.data?.cupScoreLists
+        ? props.data.cupScoreLists.map(x => x.cupId)
+        : []
     const cupIds = new Set(allCupIds)
     return cupQuery.data?.value && Array.isArray(cupQuery.data?.value)
         ? cupQuery.data.value.filter((x) => {
@@ -82,14 +84,19 @@ const organisationQuery = useQuery({
 })
 
 function resultColumn(data: PersonResult): string {
-    if (data.resultStatus === 'OK' || data.resultStatus === 'NotCompeting')
-        return data.runTime ? formatTime(data.runTime) : ''
+    if (data.resultStatus === 'OK' || data.resultStatus === 'NotCompeting') {
+        return data.runTime
+            ? formatTime(data.runTime)
+            : ''
+    }
     return t(`result_state.${data.resultStatus}`)
 }
 
 function personNameColumn(data: PersonResult): string {
     const person = findPerson(data.personId)
-    const name = person ? `${person.givenName} ${person.familyName}` : ''
+    const name = person
+        ? `${person.givenName} ${person.familyName}`
+        : ''
     if (data.resultStatus === 'NotCompeting')
         return `${name} (${t('result_state.NotCompetingShort')})`
     return name
@@ -98,13 +105,18 @@ function personNameColumn(data: PersonResult): string {
 function cupScore(cup: Cup, data: PersonResult, cupScoreLists: CupScoreList[] | undefined): string {
     const cupScoreList = cupScoreLists?.filter(x => x.cupId === cup.id).pop()
     const cupScore = cupScoreList?.cupScores.filter(x => x.personId === data.personId).pop()
-    return cupScore ? cupScore.score.toLocaleString() : ''
+    return cupScore
+        ? cupScore.score.toLocaleString()
+        : ''
 }
 
 function birthYearColumn(data: any): string {
     const person = findPerson(data.personId)
-    if (person)
-        return person.birthDate ? formatBirthYear(person.birthDate) : ''
+    if (person) {
+        return person.birthDate
+            ? formatBirthYear(person.birthDate)
+            : ''
+    }
 
     return ''
 }
@@ -145,7 +157,7 @@ function certificate(resultListId: number, classResultShortName: string, data: P
         :value="props.data.personResults"
         :row-class="rowClass"
         striped-rows
-        class="mt-3"
+        class="result-table @container mt-3"
         responsive-layout="scroll"
     >
         <Column field="position" :header="t('labels.position')" class="font-semibold">
@@ -158,14 +170,17 @@ function certificate(resultListId: number, classResultShortName: string, data: P
         <Column :header="t('labels.name')">
             <template #body="slotProps">
                 {{ personNameColumn(slotProps.data) }}
+                <div class="@3xl:hidden text-xs text-adaptive-secondary">
+                    {{ [organisationNameColumn(slotProps.data), birthYearColumn(slotProps.data)].filter(Boolean).join(' · ') }}
+                </div>
             </template>
         </Column>
-        <Column :header="t('labels.birth_year')">
+        <Column :header="t('labels.birth_year')" header-class="@max-3xl:hidden" body-class="@max-3xl:hidden">
             <template #body="slotProps">
                 {{ birthYearColumn(slotProps.data) }}
             </template>
         </Column>
-        <Column :header="t('labels.organisation')">
+        <Column :header="t('labels.organisation')" header-class="@max-3xl:hidden" body-class="@max-3xl:hidden">
             <template #body="slotProps">
                 {{ organisationNameColumn(slotProps.data) }}
             </template>
@@ -204,3 +219,26 @@ function certificate(resultListId: number, classResultShortName: string, data: P
         </Column>
     </DataTable>
 </template>
+
+<style scoped>
+.result-table :deep(.p-datatable-table-container) {
+    overflow-x: auto;
+}
+
+/* shrink-wrap the table on wide containers, fill the narrow ones */
+.result-table :deep(.p-datatable-table) {
+    width: auto;
+}
+
+/* 48rem matches the @3xl variants above: the table follows its container, not the viewport */
+@container (max-width: 48rem) {
+    .result-table :deep(.p-datatable-table) {
+        width: 100%;
+    }
+
+    .result-table :deep(th),
+    .result-table :deep(td) {
+        padding-inline: 0.375rem;
+    }
+}
+</style>

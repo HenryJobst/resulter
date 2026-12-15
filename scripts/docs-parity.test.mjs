@@ -55,3 +55,12 @@ test('links point to the version of the own language', () => {
     assert.ok(result.problems.some(p => p.startsWith('a.de.md') && p.includes('links to the English')), result.problems.join('\n'))
     assert.equal(result.problems.length, 1)
 })
+
+test('YAML front matter does not count as part of a document', () => {
+    const docs = {
+        'a.md': '---\nname: x\n# comment\n' + 'k: v\n'.repeat(10) + '---\n# A\n\n> [Deutsch](a.de.md)\n',
+        'a.de.md': '# A\n\n> [English](a.md)\n',
+    }
+    const { problems } = checkRepository(Object.keys(docs), f => docs[f], f => f in docs)
+    assert.deepEqual(problems, [])
+})

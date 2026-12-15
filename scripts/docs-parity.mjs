@@ -29,6 +29,9 @@ function isFence(line) {
     return line.trimStart().startsWith('```')
 }
 
+// YAML front matter is metadata, not page content
+const stripFrontMatter = text => text.replace(/^---\n[\s\S]*?\n---\n/, '')
+
 /** One heading and everything below it, up to the next heading. */
 export function sections(text) {
     const result = [{ heading: '', body: [] }]
@@ -212,7 +215,8 @@ export function checkRepository(files = markdownFiles(), read = f => readFileSyn
     const bilingual = new Set(files.filter(f => known.has(siblingOf(f))).map(f => (isGerman(f) ? siblingOf(f) : f)))
 
     for (const file of files) {
-        const text = read(file)
+        const raw = read(file)
+        const text = stripFrontMatter(raw)
         const sibling = siblingOf(file)
         const german = isGerman(file)
 
@@ -227,14 +231,14 @@ export function checkRepository(files = markdownFiles(), read = f => readFileSyn
                 problems.push(`${file}: no language switch to \`${name}\` in the first lines`)
             }
             if (!german) {
-                const report = compare(text, read(sibling))
+                const report = compare(text, stripFrontMatter(read(sibling)))
                 problems.push(...report.problems.map(p => `${file} / ${sibling}: ${p}`))
                 hints.push(...report.hints.map(h => `${file} / ${sibling}: ${h}`))
             }
         }
 
         // links: targets exist, anchors exist, and a version links to the version of its own language
-        for (const { target, line, text: lineText } of links(text)) {
+        for (const { target, line, text: lineText } of links(raw)) {
             if (/^(?:https?:|mailto:|#)/.test(target) && !target.startsWith('#')) {
                 continue
             }

@@ -3,6 +3,7 @@ import type { EventRacesCupScore } from '@/features/cup/model/event_races_cup_sc
 import type { OrganisationScore } from '@/features/cup/model/organisation_score'
 import type { PersonWithScore } from '@/features/cup/model/person_with_score'
 import type { Person } from '@/features/person/model/person'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{
     cupName: string
@@ -10,6 +11,8 @@ const props = defineProps<{
     overallScores: OrganisationScore[]
     persons: Record<number, Person>
 }>()
+
+const { t } = useI18n()
 
 function person(personId: number): string {
     const person = props.persons?.[personId]
@@ -108,7 +111,7 @@ function getRankBadgeClass(rank: number): string {
                 </p>
             </div>
 
-            <div v-else class="overflow-x-auto">
+            <div v-else class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
                 <table class="min-w-full">
                     <thead class="bg-adaptive-secondary border-b-2 border-adaptive-strong">
                         <tr>
@@ -227,7 +230,7 @@ function getRankBadgeClass(rank: number): string {
                     </div>
                 </div>
 
-                <div class="overflow-x-auto">
+                <div class="overflow-x-auto" role="group" tabindex="0" :aria-label="t('labels.results', 2)">
                     <table class="w-1xl table-fixed">
                         <colgroup>
                             <col style="width: 10%">

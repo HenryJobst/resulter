@@ -29,13 +29,18 @@ const cupResultsQuery = useQuery({
 })
 
 function navigateToList() {
-    router.replace({ name: 'cup-list', params: { locale: route.params.locale as string } })
+    router.replace({
+        name: 'cup-list',
+        params: { locale: route.params.locale as string },
+    })
 }
 
 const queryClient = useQueryClient()
 
 function invalidateCupPointsQuery() {
-    queryClient.invalidateQueries({ queryKey: ['cupResults', props.id] })
+    queryClient.invalidateQueries({
+        queryKey: ['cupResults', props.id],
+    })
 }
 function calculate() {
     CupService.calculate(props.id, t)
@@ -84,7 +89,7 @@ const aggregatedPersonScores: Ref<AggregatedPersonScores[]> = computed(
         />
     </div>
     <span v-if="cupResultsQuery.status.value === 'pending'">{{ t('messages.loading') }}</span>
-    <div v-else-if="cupData" class="card flex justify-content-start ml-3">
+    <div v-else-if="cupData" class="card min-w-0 sm:ml-3">
         <KristallCupResults
             v-if="cupData.type?.id === 'KRISTALL'"
             :cup-name="cupData.name"

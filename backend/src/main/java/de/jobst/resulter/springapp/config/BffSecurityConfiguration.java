@@ -65,6 +65,20 @@ public class BffSecurityConfiguration {
         this.cookieUtils = cookieUtils;
     }
 
+    // getServletPath, not getRequestURI: the latter keeps the proxy prefix (X-Forwarded-Prefix, e.g. /api)
+    static void handleUnauthenticated(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        // For /bff/ requests, return 401 instead of redirecting to login
+        if (request.getServletPath().startsWith("/bff/")) {
+            log.debug("Unauthorized access to {}, returning 401", request.getRequestURI());
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"error\":\"Unauthorized\"}");
+        } else {
+            // For other requests, redirect to OAuth2 login
+            response.sendRedirect("/oauth2/authorization/keycloak");
+        }
+    }
+
     @Bean
     @Order(3) // After Prometheus (1) and JWT API (2), before Session API (4)
     public SecurityFilterChain bffSecurityFilterChain(HttpSecurity http) {
@@ -84,18 +98,8 @@ public class BffSecurityConfiguration {
                         .successHandler(bffAuthenticationSuccessHandler)
                         .failureHandler(oauth2AuthenticationFailureHandler()))
                 .exceptionHandling(exceptions -> exceptions
-                        .authenticationEntryPoint((request, response, authException) -> {
-                            // For /bff/user requests, return 401 instead of redirecting to login
-                            if (request.getRequestURI().startsWith("/bff/")) {
-                                log.debug("Unauthorized access to {}, returning 401", request.getRequestURI());
-                                response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
-                                response.setContentType("application/json");
-                                response.getWriter().write("{\"error\":\"Unauthorized\"}");
-                            } else {
-                                // For other requests, redirect to OAuth2 login
-                                response.sendRedirect("/oauth2/authorization/keycloak");
-                            }
-                        }))
+                        .authenticationEntryPoint((request, response, authException) ->
+                                handleUnauthenticated(request, response)))
                 .logout(logout -> logout
                         .logoutRequestMatcher((RequestMatcher) request ->
                                 "POST".equals(request.getMethod())

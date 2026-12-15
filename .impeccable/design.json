@@ -1,0 +1,366 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-12-15T19:23:24.250661+00:00",
+ "title": "Design System: Resulter",
+ "extensions": {
+  "colorMeta": {
+   "flag-orange": {
+    "role": "primary",
+    "displayName": "Flag Orange",
+    "canonical": "#f97316",
+    "tonalRamp": [
+     "#3e1d06",
+     "#70340a",
+     "#a24b0e",
+     "#d46213",
+     "#f97316",
+     "#fb9d5c",
+     "#fdc7a2",
+     "#fef1e8"
+    ]
+   },
+   "flag-orange-ink": {
+    "role": "primary",
+    "displayName": "Flag Orange Ink",
+    "canonical": "#c2410c",
+    "tonalRamp": [
+     "#301003",
+     "#571d05",
+     "#7e2a08",
+     "#a5370a",
+     "#c2410c",
+     "#d47a55",
+     "#e7b39e",
+     "#f9ece7"
+    ]
+   },
+   "flag-orange-night": {
+    "role": "primary",
+    "displayName": "Flag Orange Night",
+    "canonical": "#fb923c",
+    "tonalRamp": [
+     "#3f240f",
+     "#71421b",
+     "#a35f27",
+     "#d57c33",
+     "#fb923c",
+     "#fcb376",
+     "#fdd3b1",
+     "#fff4ec"
+    ]
+   },
+   "paper": {
+    "role": "neutral",
+    "displayName": "Paper",
+    "canonical": "#ffffff",
+    "tonalRamp": [
+     "#404040",
+     "#737373",
+     "#a6a6a6",
+     "#d9d9d9",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff",
+     "#ffffff"
+    ]
+   },
+   "paper-shade": {
+    "role": "neutral",
+    "displayName": "Paper Shade",
+    "canonical": "#f9fafb",
+    "tonalRamp": [
+     "#3e3e3f",
+     "#707071",
+     "#a2a2a3",
+     "#d4d4d5",
+     "#f9fafb",
+     "#fbfcfc",
+     "#fdfdfd",
+     "#fefeff"
+    ]
+   },
+   "paper-band": {
+    "role": "neutral",
+    "displayName": "Paper Band",
+    "canonical": "#f3f4f6",
+    "tonalRamp": [
+     "#3d3d3e",
+     "#6d6e6f",
+     "#9e9fa0",
+     "#cfcfd1",
+     "#f3f4f6",
+     "#f7f7f9",
+     "#fafbfb",
+     "#fefefe"
+    ]
+   },
+   "rule": {
+    "role": "neutral",
+    "displayName": "Rule",
+    "canonical": "#e5e7eb",
+    "tonalRamp": [
+     "#393a3b",
+     "#67686a",
+     "#959699",
+     "#c3c4c8",
+     "#e5e7eb",
+     "#edeef1",
+     "#f5f5f7",
+     "#fcfdfd"
+    ]
+   },
+   "ink": {
+    "role": "neutral",
+    "displayName": "Ink",
+    "canonical": "#111827",
+    "tonalRamp": [
+     "#04060a",
+     "#080b12",
+     "#0b1019",
+     "#0e1421",
+     "#111827",
+     "#585d68",
+     "#a0a3a9",
+     "#e7e8e9"
+    ]
+   },
+   "ink-soft": {
+    "role": "neutral",
+    "displayName": "Ink Soft",
+    "canonical": "#4b5563",
+    "tonalRamp": [
+     "#131519",
+     "#22262d",
+     "#313740",
+     "#404854",
+     "#4b5563",
+     "#818892",
+     "#b7bbc1",
+     "#edeeef"
+    ]
+   },
+   "ink-faint": {
+    "role": "neutral",
+    "displayName": "Ink Faint",
+    "canonical": "#6b7280",
+    "tonalRamp": [
+     "#1b1c20",
+     "#30333a",
+     "#464a53",
+     "#5b616d",
+     "#6b7280",
+     "#979ca6",
+     "#c4c7cc",
+     "#f0f1f2"
+    ]
+   },
+   "night": {
+    "role": "neutral",
+    "displayName": "Night",
+    "canonical": "#1f2937",
+    "tonalRamp": [
+     "#080a0e",
+     "#0e1219",
+     "#141b24",
+     "#1a232f",
+     "#1f2937",
+     "#626973",
+     "#a5a9af",
+     "#e9eaeb"
+    ]
+   },
+   "night-deep": {
+    "role": "neutral",
+    "displayName": "Night Deep",
+    "canonical": "#111827",
+    "tonalRamp": [
+     "#04060a",
+     "#080b12",
+     "#0b1019",
+     "#0e1421",
+     "#111827",
+     "#585d68",
+     "#a0a3a9",
+     "#e7e8e9"
+    ]
+   },
+   "night-ink": {
+    "role": "neutral",
+    "displayName": "Night Ink",
+    "canonical": "#f3f4f6",
+    "tonalRamp": [
+     "#3d3d3e",
+     "#6d6e6f",
+     "#9e9fa0",
+     "#cfcfd1",
+     "#f3f4f6",
+     "#f7f7f9",
+     "#fafbfb",
+     "#fefefe"
+    ]
+   },
+   "highlight-bright": {
+    "role": "highlight",
+    "displayName": "Highlight Bright",
+    "canonical": "#fbbf24",
+    "tonalRamp": [
+     "#3f3009",
+     "#715610",
+     "#a37c17",
+     "#d5a21f",
+     "#fbbf24",
+     "#fcd266",
+     "#fde5a7",
+     "#fff9e9"
+    ]
+   },
+   "highlight-light": {
+    "role": "highlight",
+    "displayName": "Highlight Light",
+    "canonical": "#fef3c7",
+    "tonalRamp": [
+     "#403d32",
+     "#726d5a",
+     "#a59e81",
+     "#d8cfa9",
+     "#fef3c7",
+     "#fef7d8",
+     "#fffae9",
+     "#fffef9"
+    ]
+   }
+  },
+  "typographyMeta": {
+   "headline": {
+    "displayName": "Headline",
+    "purpose": "h1 and h2 only"
+   },
+   "title": {
+    "displayName": "Title",
+    "purpose": "Panel and group headings"
+   },
+   "body": {
+    "displayName": "Body",
+    "purpose": "Text and table cells"
+   },
+   "label": {
+    "displayName": "Label",
+    "purpose": "Table headers and form labels"
+   }
+  },
+  "shadows": [
+   {
+    "name": "overlay",
+    "value": "0 8px 24px rgba(0,0,0,0.12)",
+    "purpose": "Dialogs, dropdowns, toasts, menus only"
+   }
+  ],
+  "motion": [
+   {
+    "name": "state",
+    "value": "0.2s ease",
+    "purpose": "Tint and border changes"
+   }
+  ],
+  "breakpoints": [
+   {
+    "name": "sm",
+    "value": "640px"
+   },
+   {
+    "name": "md",
+    "value": "768px"
+   },
+   {
+    "name": "lg",
+    "value": "1024px"
+   },
+   {
+    "name": "xl",
+    "value": "1280px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Primary Button",
+   "kind": "button",
+   "refersTo": "button-primary",
+   "description": "Main action.",
+   "html": "<button class=\"ds-btn\">Importieren</button>",
+   "css": ".ds-btn{font-family:Manrope,system-ui,sans-serif;font-weight:600;background:#c2410c;color:#fff;border:0;border-radius:6px;padding:10px 16px}.ds-btn:hover{background:#9a3412}.ds-btn:focus-visible{outline:2px solid #f97316;outline-offset:2px}.ds-btn:active{background:#7c2d12}"
+  },
+  {
+   "name": "Active Navigation Item",
+   "kind": "nav",
+   "refersTo": "nav-item-active",
+   "description": "Current section.",
+   "html": "<a class=\"ds-nav\" href=\"#\" aria-current=\"page\">Wettkämpfe</a>",
+   "css": ".ds-nav{font-family:Manrope,system-ui,sans-serif;display:inline-block;background:#c2410c;color:#fff;border-radius:999px;padding:10px 16px;text-decoration:none}.ds-nav:hover{background:#9a3412}.ds-nav:focus-visible{outline:2px solid #f97316;outline-offset:2px}"
+  },
+  {
+   "name": "Card",
+   "kind": "card",
+   "refersTo": "card",
+   "description": "Flat bordered surface.",
+   "html": "<div class=\"ds-card\">Wettkämpfe <b>4</b></div>",
+   "css": ".ds-card{font-family:Manrope,system-ui,sans-serif;background:#fff;color:#111827;border:1px solid #e5e7eb;border-radius:12px;padding:16px}.ds-card:hover{border-color:#f97316}"
+  },
+  {
+   "name": "Result Table",
+   "kind": "custom",
+   "refersTo": "table-cell",
+   "description": "Result list.",
+   "html": "<table class=\"ds-tbl\"><tr><th>Platz</th><th>Name</th><th>Zeit</th></tr><tr><td>1</td><td>Max Mustermann</td><td>0:42:15</td></tr></table>",
+   "css": ".ds-tbl{font-family:Manrope,system-ui,sans-serif;border-collapse:collapse;color:#4b5563}.ds-tbl th{font-size:.875rem;font-weight:600;text-align:left;color:#111827}.ds-tbl th,.ds-tbl td{padding:12px 16px;border-bottom:1px solid #e5e7eb}.ds-tbl tr:hover td{background:#fff7ed}"
+  },
+  {
+   "name": "Text Input",
+   "kind": "input",
+   "refersTo": null,
+   "description": "Form field.",
+   "html": "<input class=\"ds-in\" aria-label=\"Name\" placeholder=\"Name\">",
+   "css": ".ds-in{font-family:Manrope,system-ui,sans-serif;border:1px solid #cbd5e1;border-radius:6px;padding:10px 12px}.ds-in:focus-visible{outline:2px solid #f97316;outline-offset:1px}"
+  }
+ ],
+ "narrative": {
+  "northStar": "The Results Board at the Finish",
+  "overview": "People walk up to the board to find one name, one place, one time. The result list comes first: sober, quick to read, with decoration kept to the edges. White paper (or a dark slate at night), dark text, thin rules, and one orange that marks where to act or look.\n\nA serif for page headings gives the board a printed, club-event character; everything that is data or control is set in Manrope. Competitor views and organiser views share this vocabulary and differ in density and tools.",
+  "keyCharacteristics": [
+   "Tables and lists carry the page.",
+   "One accent, orange, used sparingly.",
+   "Flat surfaces separated by rules and tonal steps.",
+   "Light and dark are equal, following the system setting."
+  ],
+  "rules": [
+   {
+    "name": "The White-on-Orange Rule",
+    "body": "White text sits only on Flag Orange Ink, never on Flag Orange (about 2.8:1, fails WCAG AA).",
+    "section": "colors"
+   },
+   {
+    "name": "The Serif Stops at Headings Rule",
+    "body": "Fraunces is for `h1` and `h2` only; names, times, controls and labels are Manrope.",
+    "section": "typography"
+   },
+   {
+    "name": "The Still Surface Rule",
+    "body": "Nothing lifts or grows on hover; hover changes tint or border colour.",
+    "section": "elevation"
+   }
+  ],
+  "dos": [
+   "**Do** put the result list first and decoration at the edges.",
+   "**Do** use `flag-orange-ink` wherever white text sits on orange.",
+   "**Do** define every new surface for light and dark.",
+   "**Do** build from OpenVue components and Tailwind utilities.",
+   "**Do** keep a visible focus state and honour `prefers-reduced-motion`."
+  ],
+  "donts": [
+   "**Don't** put white text on `flag-orange`.",
+   "**Don't** add hover scaling or lifting.",
+   "**Don't** set data or controls in Fraunces.",
+   "**Don't** signal status by colour alone."
+  ]
+ }
+}

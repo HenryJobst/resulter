@@ -69,7 +69,7 @@ build_backend() {
   pack build "$BACKEND_IMAGE" \
     --builder paketobuildpacks/builder-jammy-base \
     --buildpack paketo-buildpacks/java \
-    --env BP_JVM_VERSION=21 \
+    --env BP_JVM_VERSION=25 \
     --env BP_JVM_TYPE=JDK \
     --env BP_MAVEN_VERSION=3.9.x \
     --env BP_MAVEN_BUILD_ARGUMENTS="-Dmaven.test.skip=true clean install" \

@@ -50,7 +50,7 @@ echo ""
 pack build "${FULL_IMAGE}" \
     --builder paketobuildpacks/builder-jammy-base \
     --buildpack paketo-buildpacks/java \
-    --env BP_JVM_VERSION=21 \
+    --env BP_JVM_VERSION=25 \
     --path . \
     --tag "${FULL_IMAGE}" \
     --clear-cache \

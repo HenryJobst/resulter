@@ -227,6 +227,8 @@
         "administration": "Settings"
     },
     "messages": {
+        "results_load_failed": "The results could not be loaded.",
+        "no_results": "There are no results for this event.",
         "new_cup": "New cup",
         "edit_cup": "Edit cup with id {id}",
         "new_event": "New event",

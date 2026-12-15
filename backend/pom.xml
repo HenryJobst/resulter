@@ -11,7 +11,7 @@
     </parent>
     <groupId>de.jobst</groupId>
     <artifactId>resulter-api</artifactId>
-    <version>4.12.8</version>
+    <version>4.12.10</version>
     <name>resulter-api</name>
     <description>Backend for resulter web app</description>
     <properties>
@@ -406,7 +406,7 @@
             <dependency>
                 <groupId>org.codehaus.plexus</groupId>
                 <artifactId>plexus-utils</artifactId>
-                <version>4.2.0</version> <!-- fix CVE-2025-67030 -->
+                <version>4.3.0</version> <!-- fix CVE-2025-67030 -->
             </dependency>
             <dependency>
                 <groupId>tools.jackson.core</groupId>

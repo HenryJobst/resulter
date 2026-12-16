@@ -4,11 +4,13 @@ import type { Ref } from 'vue'
 import type { Locale } from 'vue-i18n'
 import type { ClassResult } from '@/features/event/model/class_result'
 import type { CupScoreList } from '@/features/event/model/cup_score_list'
+import type { PersonResult } from '@/features/event/model/person_result'
 import type { ResultList } from '@/features/event/model/result_list'
 import type { ResultListIdPersonResults } from '@/features/event/model/result_list_id_person_results'
 import { useQueries, useQuery, useQueryClient } from '@tanstack/vue-query'
 import moment from 'moment/min/moment-with-locales'
 import Button from 'openvue/button'
+import InputText from 'openvue/inputtext'
 import Message from 'openvue/message'
 import Panel from 'openvue/panel'
 import Tree from 'openvue/tree'
@@ -21,6 +23,8 @@ import { usePersonHighlight } from '@/features/event/composables/usePersonHighli
 import { EventService, eventService } from '@/features/event/services/event.service'
 import EventCertificateStatsTable from '@/features/event/widgets/EventCertificateStatsTable.vue'
 import EventResultTable from '@/features/event/widgets/EventResultTable.vue'
+import { organisationService } from '@/features/organisation/services/organisation.service'
+import { personService } from '@/features/person/services/person.service'
 import { raceService } from '@/features/race/services/race.service'
 
 const props = defineProps<{ id: string }>()
@@ -268,11 +272,16 @@ function createClassResultTreeNodes(
     certificateEnabled: boolean | undefined,
     cupScoreEnabled: boolean | undefined,
     cupScoreLists: CupScoreList[] | undefined,
+    matches?: (result: PersonResult) => boolean,
 ): TreeNode[] {
     if (!classResults)
         return []
 
-    return classResults.map(
+    const shown = matches
+        ? classResults.filter(c => c.personResults.some(matches))
+        : classResults
+
+    return shown.map(
         (classResult): TreeNode => ({
             key: `${resultListId}-${classResult.shortName}-key`,
             label: getClassResultLabel(classResult),
@@ -281,7 +290,12 @@ function createClassResultTreeNodes(
                     key: `${resultListId}-${classResult.shortName}-table`,
                     data: getPersonResults(
                         resultListId,
-                        classResult,
+                        matches
+                            ? {
+                                    ...classResult,
+                                    personResults: classResult.personResults.filter(matches),
+                                }
+                            : classResult,
                         certificateEnabled,
                         cupScoreEnabled,
                         filterCupScoresByClassResult(cupScoreLists, classResult.shortName),
@@ -340,6 +354,96 @@ watch(
     },
     { immediate: true },
 )
+
+// same query keys as the result table, so names are loaded once
+const personQuery = useQuery({
+    queryKey: ['persons'],
+    queryFn: () => personService.getAllUnpaged(t),
+})
+const organisationQuery = useQuery({
+    queryKey: ['organisations'],
+    queryFn: () => organisationService.getAllUnpaged(t),
+})
+
+const search = ref(String(route.query.q ?? ''))
+watch(() => route.query.q, q => search.value = String(q ?? ''))
+watch(search, (q) => {
+    if (q !== String(route.query.q ?? '')) {
+        router.replace({
+            query: { ...route.query, q: q || undefined },
+        })
+    }
+})
+
+// lower case without diacritics, so "muller" finds "Müller"
+function normalize(text: string): string {
+    return text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
+}
+
+const searchTerm = computed(() => normalize(search.value).trim())
+const isSearching = computed(() => searchTerm.value.length >= 2)
+const namesFailed = computed(() => personQuery.isError.value || organisationQuery.isError.value)
+
+const matches = computed(() => {
+    const persons = personQuery.data.value
+    const organisations = organisationQuery.data.value
+    if (!isSearching.value || !persons || !organisations)
+        return undefined
+
+    const personNames = new Map(persons.map(p => [p.id, `${p.givenName} ${p.familyName}`]))
+    const clubNames = new Map(organisations.map(o => [o.id, o.name]))
+    const words = searchTerm.value.split(/\s+/)
+
+    return (result: PersonResult) => {
+        const text = normalize(`${personNames.get(result.personId) ?? ''} ${clubNames.get(result.organisationId) ?? ''}`)
+        return words.every(word => text.includes(word))
+    }
+})
+
+const shownLists = computed(() => {
+    const isHit = matches.value
+    return isHit
+        ? resultListsWithData.value.filter(item => item.resultList.classResults?.some(c => c.personResults.some(isHit)))
+        : resultListsWithData.value
+})
+
+const hitKeys = computed(() => {
+    const isHit = matches.value
+    if (!isHit)
+        return []
+    return shownLists.value.flatMap(({ resultList }) => resultList.classResults!
+        .filter(c => c.personResults.some(isHit))
+        .flatMap(c => [`${resultList.id}-${c.shortName}-key`, `${resultList.id}-${c.shortName}-table`]))
+})
+
+// the search has its own expansion state: clearing it brings back what was open before
+const searchExpandedKeys = ref<Record<string, boolean>>({})
+const searchPanels = ref<Record<number, boolean>>({})
+watch(() => hitKeys.value.join(), () => {
+    searchExpandedKeys.value = Object.fromEntries(hitKeys.value.map(key => [key, true]))
+    searchPanels.value = Object.fromEntries(shownLists.value.map(item => [item.resultList.id, false]))
+}, { immediate: true })
+
+const treeKeys = computed({
+    get: () => matches.value ? searchExpandedKeys.value : expandedKeys.value,
+    set: (keys) => {
+        if (matches.value)
+            searchExpandedKeys.value = keys
+        else
+            expandedKeys.value = keys
+    },
+})
+const collapsedPanels = computed(() => matches.value ? searchPanels.value : expandedPanels.value)
+
+// the tree itself only reacts to its small arrow
+function toggleClass(key: string) {
+    treeKeys.value = { ...treeKeys.value, [key]: !treeKeys.value[key] }
+}
+
+function reloadNames() {
+    personQuery.refetch()
+    organisationQuery.refetch()
+}
 
 /**
  * Reaktive Map für ausstehende Nodes
@@ -708,12 +812,46 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
         </p>
         <div v-else class="card flex justify-content-start">
             <div class="flex flex-col grow w-full">
+                <div class="flex flex-wrap items-center gap-2 mt-4">
+                    <InputText
+                        v-model="search"
+                        type="text"
+                        inputmode="search"
+                        enterkeyhint="search"
+                        class="grow min-w-0"
+                        :placeholder="t('labels.search_name_or_club')"
+                        :aria-label="t('labels.search_name_or_club')"
+                    />
+                    <Button
+                        v-if="search"
+                        icon="pi pi-times"
+                        :aria-label="t('labels.clear_search')"
+                        severity="secondary"
+                        text
+                        @click="search = ''"
+                    />
+                </div>
+                <div aria-live="polite">
+                    <Message v-if="isSearching && namesFailed" severity="error" :closable="false" class="mt-2">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <span>{{ t('messages.names_load_failed') }}</span>
+                            <Button :label="t('labels.reload')" icon="pi pi-refresh" severity="secondary" outlined @click="reloadNames" />
+                        </div>
+                    </Message>
+                    <p v-else-if="isSearching && !matches" class="mt-2">
+                        {{ t('messages.loading') }}
+                    </p>
+                    <p v-else-if="matches && !cupPointsLoading && shownLists.length === 0" class="mt-2">
+                        {{ t('messages.no_search_hits', { query: search.trim() }) }}
+                    </p>
+                </div>
+
                 <!-- ResultLists als Panels -->
                 <div class="flex flex-col gap-4 mt-4">
                     <Panel
-                        v-for="item in resultListsWithData"
+                        v-for="item in shownLists"
                         :key="item.resultList.id"
-                        v-model:collapsed="expandedPanels[item.resultList.id]"
+                        v-model:collapsed="collapsedPanels[item.resultList.id]"
                         toggleable
                         class="card-hover result-panel"
                     >
@@ -800,19 +938,20 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
 
                         <!-- ClassResults Tree innerhalb des Panels -->
                         <Tree
-                            v-model:expanded-keys="expandedKeys"
+                            v-model:expanded-keys="treeKeys"
                             :value="createClassResultTreeNodes(
                                 item.resultList.id,
                                 item.resultList.classResults,
                                 item.resultList.isCertificateAvailable,
                                 item.resultList.isCupScoreAvailable,
                                 item.cupScoreList,
+                                matches,
                             )"
                             class="flex flex-col w-full"
                             @node-expand="onNodeExpand"
                         >
                             <template #default="slotProps">
-                                <b>{{ slotProps?.node?.label }}</b>
+                                <b class="block cursor-pointer" @click="toggleClass(String(slotProps.node.key))">{{ slotProps?.node?.label }}</b>
                             </template>
                             <!-- suppress VueUnrecognizedSlot -->
                             <template #dataTable="slotProps">
@@ -849,8 +988,8 @@ function navigateToHangingDetectionAnalysis(resultListId: number) {
 </template>
 
 <style scoped>
-/* the table is a size container, so its leaf label must take the row's width instead of the content's */
-.result-panel :deep(.p-tree-node-leaf > .p-tree-node-content > .p-tree-node-label) {
+/* the class row is clickable across its width, and the table (a size container) needs the row's width */
+.result-panel :deep(.p-tree-node-label) {
     flex: 1;
     min-width: 0;
 }

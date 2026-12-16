@@ -23,6 +23,8 @@
         "roles": "Roles"
     },
     "labels": {
+        "search_name_or_club": "Search name or club",
+        "clear_search": "Clear search",
         "result_list": "Result List",
         "no": "#",
         "logo": "Logo",
@@ -227,6 +229,8 @@
         "administration": "Settings"
     },
     "messages": {
+        "no_search_hits": "No matches for “{query}”.",
+        "names_load_failed": "The names could not be loaded.",
         "results_load_failed": "The results could not be loaded.",
         "no_results": "There are no results for this event.",
         "new_cup": "New cup",

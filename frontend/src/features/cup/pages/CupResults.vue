@@ -89,7 +89,7 @@ const aggregatedPersonScores: Ref<AggregatedPersonScores[]> = computed(
         />
     </div>
     <span v-if="cupResultsQuery.status.value === 'pending'">{{ t('messages.loading') }}</span>
-    <div v-else-if="cupData" class="card min-w-0 sm:ml-3">
+    <div v-else-if="cupData" class="cup-results card min-w-0 sm:ml-3">
         <KristallCupResults
             v-if="cupData.type?.id === 'KRISTALL'"
             :cup-name="cupData.name"
@@ -123,4 +123,53 @@ const aggregatedPersonScores: Ref<AggregatedPersonScores[]> = computed(
     </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+/* Phones: give the point tables the width */
+@media (max-width: 639px) {
+    .cup-results :deep(> div) {
+        padding-inline: 0 !important;
+    }
+
+    .cup-results :deep(th),
+    .cup-results :deep(td) {
+        /* PrimeFlex utilities are !important */
+        padding-inline: 0.25rem !important;
+        width: auto;
+        letter-spacing: normal;
+    }
+
+    /* WCAG 2.2 target size */
+    .cup-results :deep(td button) {
+        min-width: 1.5rem;
+        min-height: 1.5rem;
+    }
+
+    .cup-results :deep(table img) {
+        width: 1.75rem;
+        height: 1.75rem;
+    }
+
+    .cup-results :deep(td span.whitespace-nowrap),
+    .cup-results :deep(td.whitespace-nowrap) {
+        white-space: normal;
+    }
+
+    .cup-results :deep(col) {
+        width: auto !important;
+    }
+
+    /* Kristall: a narrow fixed club column leaves room to scroll the points */
+    .cup-results :deep(.sticky) {
+        min-width: 0;
+    }
+
+    .cup-results :deep(.sticky > div.flex) {
+        width: 9rem;
+    }
+
+    .cup-results :deep(.sticky > div.flex > span:last-child) {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
+}
+</style>

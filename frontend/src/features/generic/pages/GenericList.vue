@@ -35,6 +35,8 @@ const props = defineProps({
     routerPrefix: String,
     columns: Array as () => GenericListColumn[],
     changeable: Boolean,
+    // One block per row where there is little room; the title column needs class 'col-title'
+    stacked: Boolean,
     visible: {
         type: Boolean,
         required: false,
@@ -296,7 +298,7 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                 <Button :label="t('labels.reload')" icon="pi pi-refresh" severity="secondary" outlined @click="reload" />
             </div>
         </Message>
-        <div class="card">
+        <div class="card" :class="{ stacked: props.stacked }">
             <DataTable
                 v-if="props.visible"
                 v-model:filters="settingsStore.settings.filters"
@@ -474,5 +476,62 @@ h1 {
 :deep(.p-column-filter) {
     width: 100% !important;
     box-sizing: border-box;
+}
+
+.card.stacked {
+    container-type: inline-size;
+}
+
+/* A wide table would scroll sideways below about 1040px */
+@container (max-width: 1039px) {
+    .stacked :deep(.p-datatable-table),
+    .stacked :deep(.p-datatable-thead),
+    .stacked :deep(.p-datatable-tbody) {
+        display: block;
+    }
+
+    .stacked :deep(.p-datatable-thead > tr),
+    .stacked :deep(.p-datatable-tbody > tr) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* Column widths are inline styles */
+    .stacked :deep(th),
+    .stacked :deep(td) {
+        border: 0;
+        /* beats a list that forbids wrapping */
+        white-space: normal !important;
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+    }
+
+    .stacked :deep(.p-datatable-tbody > tr) {
+        border-bottom: 1px solid var(--p-datatable-body-cell-border-color);
+        padding: 0.5rem 0;
+    }
+
+    /* equal shares keep each filter under its sort header */
+    .stacked :deep(.p-datatable-thead th) {
+        flex: 1 1 0;
+    }
+
+    .stacked :deep(td.col-title) {
+        order: -1;
+        width: 100% !important;
+    }
+
+    .stacked :deep(td.col-actions) {
+        order: 1;
+        width: 100% !important;
+    }
+
+    /* The head keeps only what sorts or filters */
+    .stacked :deep(.p-datatable-thead > tr:first-child > th:not(.p-datatable-sortable-column)),
+    .stacked :deep(.p-datatable-thead > tr:nth-child(2) > th:not(:has(input))) {
+        display: none;
+    }
 }
 </style>

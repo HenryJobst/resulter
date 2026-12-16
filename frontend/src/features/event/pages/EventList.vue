@@ -21,6 +21,7 @@ const columns: GenericListColumn[] = [
     {
         label: 'labels.name',
         field: 'name',
+        class: 'col-title',
         type: 'custom',
         sortable: true,
         filterable: true,
@@ -99,6 +100,7 @@ const initialTableSettings: TableSettings = {
         :settings-store-suffix="settingStoreSuffix"
         :columns="columns"
         changeable
+        stacked
         filter-display="row"
         :visible="true"
         :initial-table-settings="initialTableSettings"

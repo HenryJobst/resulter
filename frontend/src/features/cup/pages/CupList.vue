@@ -7,6 +7,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 import { cupService } from '@/features/cup/services/cup.service'
+import CupOverview from '@/features/cup/widgets/CupOverview.vue'
 import GenericList from '@/features/generic/pages/GenericList.vue'
 
 const authStore = useAuthStore()
@@ -17,9 +18,30 @@ const entityLabel: string = 'cup'
 const settingStoreSuffix: string = 'cup'
 const listLabel = computed(() => t('labels.cup', 2))
 const columns: GenericListColumn[] = [
-    { label: 'labels.name', field: 'name', sortable: true, filterable: true, filterType: 'input' },
-    { label: 'labels.year', field: 'year', sortable: true, filterable: true, filterType: 'input', style: 'width: 10rem; max-width: 10rem;' },
-    { label: 'labels.event', label_count: 2, field: 'events', type: 'list', sortable: false },
+    {
+        label: 'labels.name',
+        field: 'name',
+        class: 'col-title',
+        type: 'custom',
+        sortable: true,
+        filterable: true,
+        filterType: 'input',
+    },
+    {
+        label: 'labels.year',
+        field: 'year',
+        sortable: true,
+        filterable: true,
+        filterType: 'input',
+        style: 'width: 10rem; max-width: 10rem;',
+    },
+    {
+        label: 'labels.event',
+        label_count: 2,
+        field: 'events',
+        type: 'list',
+        sortable: false,
+    },
 ]
 
 const initialTableSettings: TableSettings = {
@@ -46,7 +68,14 @@ const initialTableSettings: TableSettings = {
 </script>
 
 <template>
+    <div v-if="!authStore.isAdmin">
+        <h1 class="page-title">
+            {{ listLabel }}
+        </h1>
+        <CupOverview />
+    </div>
     <GenericList
+        v-else
         :entity-service="cupService"
         :query-key="queryKey"
         :list-label="listLabel"
@@ -54,11 +83,17 @@ const initialTableSettings: TableSettings = {
         router-prefix="cup"
         :settings-store-suffix="settingStoreSuffix"
         :columns="columns"
-        :changeable="authStore.isAdmin"
+        changeable
+        stacked
         filter-display="row"
         :visible="true"
         :initial-table-settings="initialTableSettings"
     >
+        <template #name="{ value, data }">
+            <router-link class="cup-link" :to="{ name: 'cup-results', params: { id: data.id, locale: $route.params.locale } }">
+                {{ value }}
+            </router-link>
+        </template>
         <template #events="{ value }">
             <router-link
                 :to="{ name: 'event-results', params: { id: value.id, locale: $route.params.locale } }"
@@ -88,6 +123,17 @@ const initialTableSettings: TableSettings = {
 </template>
 
 <style scoped>
+.cup-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.page-title {
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
+}
+
 /* Event Chip Styling */
 .event-chip {
     display: inline-flex;

@@ -211,7 +211,7 @@ function navigateToPersonResult(
         </div>
 
         <!-- Cup Statistics -->
-        <Panel :collapsed="true" toggleable class="mb-3">
+        <Panel :collapsed="true" toggleable :toggle-button-props="{ 'aria-label': t('labels.statistics') }" class="mb-3">
             <template #header>
                 <span class="font-semibold">{{ t('labels.statistics') }}</span>
             </template>
@@ -294,7 +294,7 @@ function navigateToPersonResult(
                                 <th scope="col" class="px-3 py-2 text-left text-xs font-semibold text-adaptive-secondary tracking-wider w-16">
                                     {{ t('cupStatistics.resultsTable.position') }}
                                 </th>
-                                <th scope="col" class="px-3 py-2 text-left text-xs font-semibold text-adaptive-secondary tracking-wider">
+                                <th scope="col" class="sticky left-0 z-10 bg-adaptive-secondary px-3 py-2 text-left text-xs font-semibold text-adaptive-secondary tracking-wider">
                                     {{ t('cupStatistics.resultsTable.name') }}
                                 </th>
                                 <th scope="col" class="px-3 py-2 text-center text-xs font-semibold text-adaptive-secondary tracking-wider bg-zinc-highlight border-x-2 border-adaptive-strong w-20">
@@ -317,7 +317,7 @@ function navigateToPersonResult(
                                 )"
                                 :key="pws.personId"
                                 class="hover:bg-adaptive-tertiary transition-colors duration-150 border-b border-adaptive"
-                                :class="{ 'bg-adaptive-secondary': index % 2 === 1 }"
+                                :class="index % 2 === 1 ? 'bg-adaptive-secondary' : 'bg-adaptive'"
                             >
                                 <td class="px-3 py-1.5 whitespace-nowrap">
                                     <div v-if="rank <= 3" class="flex items-center justify-center">
@@ -346,7 +346,7 @@ function navigateToPersonResult(
                                         </span>
                                     </div>
                                 </td>
-                                <td class="px-3 py-1.5">
+                                <td class="sticky left-0 z-10 bg-inherit px-3 py-1.5">
                                     <div class="text-sm font-semibold text-adaptive">
                                         {{ person(pws.personId) }}
                                     </div>

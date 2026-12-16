@@ -250,7 +250,7 @@ function navigateToPersonResult(
         </div>
 
         <!-- Cup Statistics -->
-        <Panel :collapsed="true" toggleable class="mb-3">
+        <Panel :collapsed="true" toggleable :toggle-button-props="{ 'aria-label': t('labels.statistics') }" class="mb-3">
             <template #header>
                 <span class="font-semibold">{{ t('labels.statistics') }}</span>
             </template>

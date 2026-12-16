@@ -124,6 +124,7 @@
         "split_time_analysis_ranking": "Split Times Ranking",
         "merge_bidirectional": "Merge Bidirectional",
         "filter_by_name": "Filter by Name",
+        "without_date": "No date",
         "filter_by_column": "Filter by {column}",
         "add_filter": "Add Filter",
         "split_time": "Split Time",

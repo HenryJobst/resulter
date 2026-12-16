@@ -124,6 +124,7 @@
         "split_time_analysis_ranking": "Zwischenzeiten-Rangliste",
         "merge_bidirectional": "Bidirektional zusammenführen",
         "filter_by_name": "Nach Name filtern",
+        "without_date": "Ohne Datum",
         "filter_by_column": "Nach {column} filtern",
         "add_filter": "Filter hinzufügen",
         "split_time": "Zwischenzeit",

@@ -5,7 +5,7 @@ import Button from 'openvue/button'
 import { usePrimeVue } from 'openvue/config'
 import ConfirmDialog from 'openvue/confirmdialog'
 import Toast from 'openvue/toast'
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref, useTemplateRef, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRouter } from 'vue-router'
 import { useAuthStore } from '@/features/auth/store/auth.store'
@@ -13,6 +13,7 @@ import BackendVersion from '@/features/backend_version/BackendVersion.vue'
 import AdminSidebar from '@/features/common/components/AdminSidebar.vue'
 import MessageDetailDialog from '@/features/common/components/MessageDetailDialog.vue'
 import TopNavbar from '@/features/common/components/TopNavbar.vue'
+import { useDocumentTitle } from '@/features/common/composables/useDocumentTitle'
 import { useMessageDetailStore } from '@/features/common/stores/useMessageDetailStore'
 import { primevueLocaleMessages } from '@/PrimevueMessages'
 
@@ -22,6 +23,7 @@ const authStore = useAuthStore()
 
 const currentLocale = ref(locale.value)
 const sidebarCollapsed = ref(false)
+useDocumentTitle(useTemplateRef<HTMLElement>('main'))
 
 function mergePrimeVueLocale(base: any, override: any) {
     if (!base)
@@ -140,7 +142,7 @@ function setDetails(details: string) {
             />
 
             <!-- Main Content -->
-            <main id="main-content" class="flex-1 min-w-0 px-3 py-4 sm:p-6 min-h-screen bg-adaptive overflow-x-clip">
+            <main id="main-content" ref="main" class="flex-1 min-w-0 px-3 py-4 sm:p-6 min-h-screen bg-adaptive overflow-x-clip">
                 <Toast position="top-right">
                     <template #message="slotProps">
                         <div class="flex flex-column flex-auto">

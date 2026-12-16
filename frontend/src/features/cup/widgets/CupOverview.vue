@@ -26,10 +26,25 @@ const groups = computed(() => {
         ]))
     return [...byYear]
 })
+
+// Read out by screen readers: the region exists from the start, only its text changes.
+const status = computed(() => {
+    if (cupsQuery.status.value === 'pending')
+        return t('messages.loading')
+    if (cupsQuery.isError.value && !cupsQuery.data.value)
+        return '' // the error message announces itself
+    const count = cupsQuery.data.value?.length ?? 0
+    return count
+        ? `${count} ${t('labels.cup', count)}`
+        : t('labels.no_data')
+})
 </script>
 
 <template>
     <div class="max-w-3xl">
+        <p role="status" class="sr-only">
+            {{ status }}
+        </p>
         <p v-if="cupsQuery.status.value === 'pending'">
             {{ t('messages.loading') }}
         </p>

@@ -81,6 +81,7 @@ const groups = computed(() => {
 
 .cup-link {
     display: block;
+    font-size: 1.125rem;
     font-weight: 600;
     padding-block: 0.125rem;
 }
@@ -89,7 +90,9 @@ const groups = computed(() => {
     display: flex;
     flex-wrap: wrap;
     column-gap: 1.25rem;
+    padding-left: 0.75rem;
     font-size: 0.875rem;
+    color: var(--p-text-muted-color);
 }
 
 .event-links a {

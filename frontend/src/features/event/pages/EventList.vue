@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import type { GenericListColumn } from '@/features/generic/models/GenericListColumn'
 import type { TableSettings } from '@/features/generic/models/table_settings'
-import { useQuery } from '@tanstack/vue-query'
 import Button from 'openvue/button'
 import Chip from 'openvue/chip'
 import { computed } from 'vue'
@@ -9,7 +8,6 @@ import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 import { eventService } from '@/features/event/services/event.service'
 import GenericList from '@/features/generic/pages/GenericList.vue'
-import { organisationService } from '@/features/organisation/services/organisation.service'
 
 const authStore = useAuthStore()
 const { t } = useI18n() // same as `useI18n({ useScope: 'global' })`
@@ -19,18 +17,37 @@ const entityLabel: string = 'event'
 const settingStoreSuffix: string = 'event'
 const listLabel = computed(() => t('labels.event', 2))
 const columns: GenericListColumn[] = [
-    { label: 'labels.name', field: 'name', sortable: true, filterable: true, filterType: 'input', style: 'min-width: 18rem;' },
-    { label: 'labels.date', field: 'startTime', type: 'date', sortable: true, style: 'width: 14rem; max-width: 14rem;' },
-    { label: 'labels.time', field: 'startTime', type: 'time', sortable: true, style: 'width: 6rem; max-width: 6rem;' },
-    { label: 'labels.organisation', field: 'organisations', type: 'list', sortable: false, style: 'min-width: 15rem;' },
-    { label: 'labels.split_times', field: 'hasSplitTimes', type: 'custom', sortable: false, style: 'width: 8rem; max-width: 8rem;' },
+    {
+        label: 'labels.name',
+        field: 'name',
+        type: 'custom',
+        sortable: true,
+        filterable: true,
+        filterType: 'input',
+        style: 'min-width: 18rem;',
+    },
+    {
+        label: 'labels.date',
+        field: 'startTime',
+        type: 'date',
+        sortable: true,
+        style: 'width: 14rem; max-width: 14rem;',
+    },
+    {
+        label: 'labels.organisation',
+        field: 'organisations',
+        type: 'list',
+        sortable: false,
+        style: 'min-width: 15rem;',
+    },
+    {
+        label: 'labels.split_times',
+        field: 'hasSplitTimes',
+        type: 'custom',
+        sortable: false,
+        style: 'width: 8rem; max-width: 8rem;',
+    },
 ]
-
-const organisationQuery = useQuery({
-    queryKey: ['organisations'],
-    queryFn: () => organisationService.getAllUnpaged(t),
-    select: data => data ?? [],
-})
 
 const initialTableSettings: TableSettings = {
     first: 0,
@@ -69,48 +86,56 @@ const initialTableSettings: TableSettings = {
         :visible="true"
         :initial-table-settings="initialTableSettings"
     >
-        <template v-if="organisationQuery.data" #organisations="{ value }">
+        <template #name="{ value, data }">
+            <router-link class="event-link" :to="{ name: 'event-results', params: { id: data.id, locale: $route.params.locale } }">
+                {{ value }}
+            </router-link>
+        </template>
+        <template #organisations="{ value }">
             <Chip class="organisation-chip">
                 <span class="organisation-name">{{ value?.name }}</span>
             </Chip>
         </template>
         <template #hasSplitTimes="{ value }">
-            <i v-if="value" class="pi pi-check text-green-600" />
-            <i v-else class="pi pi-times text-gray-400" />
+            <i v-if="value" class="pi pi-check text-green-600" role="img" :aria-label="t('labels.split_times')" />
         </template>
         <template #extra_list_actions>
-            <router-link
+            <Button
                 v-if="authStore.isAuthenticated"
-                class="ml-2"
+                v-tooltip="t('labels.import')"
+                as="router-link"
                 :to="{ name: 'event-import', params: { locale: $route.params.locale } }"
-            >
-                <Button
-                    v-tooltip="t('labels.import')"
-                    icon="pi pi-upload"
-                    :aria-label="t('labels.import')"
-                    outlined
-                    raised
-                    rounded
-                />
-            </router-link>
+                class="ml-2"
+                icon="pi pi-upload"
+                :aria-label="t('labels.import')"
+                outlined
+                raised
+                rounded
+            />
         </template>
-        <template #extra_row_actions="{ value }">
-            <router-link :to="{ name: 'event-results', params: { id: value.id, locale: $route.params.locale } }">
-                <Button
-                    v-tooltip="t('labels.results')"
-                    icon="pi pi-list"
-                    class="mr-2"
-                    :aria-label="t('labels.results')"
-                    outlined
-                    raised
-                    rounded
-                />
-            </router-link>
+        <template v-if="authStore.isAdmin" #extra_row_actions="{ value }">
+            <Button
+                v-tooltip="t('labels.results')"
+                as="router-link"
+                :to="{ name: 'event-results', params: { id: value.id, locale: $route.params.locale } }"
+                icon="pi pi-list"
+                class="mr-2"
+                :aria-label="t('labels.results')"
+                outlined
+                raised
+                rounded
+            />
         </template>
     </GenericList>
 </template>
 
 <style scoped>
+.event-link {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
 /* Organisation Chip Styling */
 .organisation-chip {
     display: inline-flex;

@@ -10,9 +10,10 @@ import Button from 'openvue/button'
 import Column from 'openvue/column'
 import DataTable from 'openvue/datatable'
 import InputText from 'openvue/inputtext'
+import Message from 'openvue/message'
 import { useConfirm } from 'openvue/useconfirm'
 import { useToast } from 'openvue/usetoast'
-import { computed } from 'vue'
+import { computed, useSlots } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { formatDate, formatTime, formatYear } from '@/features/generic/services/GenericFunctions'
 import { settingsStoreFactory } from '@/features/generic/stores/settings.store'
@@ -66,6 +67,7 @@ const props = defineProps({
 })
 
 const { t, locale } = useI18n()
+const slots = useSlots()
 
 const useSettingsStore = settingsStoreFactory(props.settingsStoreSuffix, props.initialTableSettings)
 const settingsStore = useSettingsStore()
@@ -121,6 +123,9 @@ const dataValue = computed((): RestPageResult<any> | undefined => {
         return undefined
     }
 })
+
+// A failed refetch keeps the rows we already have.
+const loadFailed = computed(() => entityQuery.status.value === 'error' && !dataValue.value)
 
 const toast = useToast()
 const confirm = useConfirm()
@@ -261,16 +266,17 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
         <h1>{{ props.listLabel }}</h1>
         <div class="flex justify-content-between my-2">
             <div v-if="props.newEnabled" class="flex justify-content-start">
-                <router-link v-if="changeable" :to="{ name: `${props.routerPrefix}-new`, params: { locale: $route.params.locale } }">
-                    <Button
-                        v-tooltip.right="t('labels.new')"
-                        icon="pi pi-plus"
-                        :aria-label="t('labels.new')"
-                        outlined
-                        raised
-                        rounded
-                    />
-                </router-link>
+                <Button
+                    v-if="changeable"
+                    v-tooltip.right="t('labels.new')"
+                    as="router-link"
+                    :to="{ name: `${props.routerPrefix}-new`, params: { locale: $route.params.locale } }"
+                    icon="pi pi-plus"
+                    :aria-label="t('labels.new')"
+                    outlined
+                    raised
+                    rounded
+                />
                 <slot name="extra_list_actions" />
             </div>
             <Button
@@ -284,11 +290,17 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                 @click="reload"
             />
         </div>
+        <Message v-if="loadFailed" severity="error" :closable="false" class="mb-2">
+            <div class="flex flex-wrap items-center gap-3">
+                <span>{{ t('messages.list_load_failed') }}</span>
+                <Button :label="t('labels.reload')" icon="pi pi-refresh" severity="secondary" outlined @click="reload" />
+            </div>
+        </Message>
         <div class="card">
             <DataTable
                 v-if="props.visible"
                 v-model:filters="settingsStore.settings.filters"
-                :loading="entityQuery.status.value === 'pending' || deleteMutation.status.value === 'pending' || (dataValue?.content === undefined)"
+                :loading="entityQuery.status.value === 'pending' || deleteMutation.status.value === 'pending' || (dataValue?.content === undefined && !loadFailed)"
                 :value="dataValue?.content"
                 :paginator="settingsStore.settings.paginator"
                 :always-show-paginator="false"
@@ -317,28 +329,26 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                 @sort="sortChanged"
             >
                 <!-- ... Action columns ... -->
-                <Column class="text-left" :header="t('labels.action', 2)">
+                <Column
+                    v-if="slots.extra_row_actions || (props.changeable && (props.editEnabled || props.deleteEnabled))"
+                    class="text-left"
+                    :header="t('labels.action', 2)"
+                >
                     <template #body="{ data }">
                         <div class="flex items-center">
                             <slot name="extra_row_actions" :value="data" />
-                            <router-link
+                            <Button
                                 v-if="props.editEnabled && changeable"
-                                :to="{
-                                    name: `${props.routerPrefix}-edit`,
-                                    params: { id: data.id, locale: $route.params.locale },
-                                }"
-                            >
-                                <Button
-                                    v-if="props.editEnabled && changeable"
-                                    v-tooltip="t('labels.edit')"
-                                    icon="pi pi-pencil"
-                                    class="mr-2"
-                                    :aria-label="t('labels.edit')"
-                                    outlined
-                                    raised
-                                    rounded
-                                />
-                            </router-link>
+                                v-tooltip="t('labels.edit')"
+                                as="router-link"
+                                :to="{ name: `${props.routerPrefix}-edit`, params: { id: data.id, locale: $route.params.locale } }"
+                                icon="pi pi-pencil"
+                                class="mr-2"
+                                :aria-label="t('labels.edit')"
+                                outlined
+                                raised
+                                rounded
+                            />
                             <Button
                                 v-if="props.deleteEnabled && changeable"
                                 v-tooltip="t('labels.delete')"
@@ -407,7 +417,7 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                     </template>
                     <template v-else-if="col.type === 'custom'" #body="slotProps">
                         <template v-if="$slots[col.field]">
-                            <slot :name="col.field" :value="slotProps.data[col.field]" />
+                            <slot :name="col.field" :value="slotProps.data[col.field]" :data="slotProps.data" />
                         </template>
                     </template>
                     <template v-else-if="col.type === undefined" #body="slotProps">
@@ -419,13 +429,14 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                                 v-model="filterModel.value"
                                 type="text"
                                 class="p-column-filter w-full"
+                                :aria-label="t('labels.filter_by_column', { column: col.label_count ? t(col.label, col.label_count) : t(col.label) })"
                                 @input="debouncedFilterInput(filterModel, filterCallback)"
                             />
                         </div>
                     </template>
                 </Column>
                 <template #empty>
-                    <div class="flex flex-col items-center gap-3 py-12 text-adaptive-secondary">
+                    <div v-if="!loadFailed" class="flex flex-col items-center gap-3 py-12 text-adaptive-secondary">
                         <i
                             :class="hasActiveFilters ? 'pi pi-filter-slash text-5xl opacity-30' : 'pi pi-inbox text-5xl opacity-30'"
                         />
@@ -444,7 +455,7 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                                 @click="clearAllFilters"
                             />
                         </template>
-                        <p v-else class="text-sm opacity-70">
+                        <p v-else-if="props.changeable && props.newEnabled" class="text-sm opacity-70">
                             {{ t('labels.no_data_hint') }}
                         </p>
                     </div>
@@ -456,6 +467,7 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
 
 <style scoped>
 h1 {
+    font-size: 1.875rem;
     margin-bottom: 1rem;
 }
 

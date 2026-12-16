@@ -36,8 +36,17 @@ function createMountOptions() {
     const base = createGlobalMountOptions()
     return {
         ...base,
-        mocks: { $route: { params: {}, query: {}, meta: {} }, $router: { push: vi.fn(), replace: vi.fn() } },
-        stubs: { ...base.stubs, RouterLink: { name: 'RouterLink', template: '<a><slot /></a>' } },
+        mocks: {
+            $route: { params: {}, query: {}, meta: {} },
+            $router: {
+                push: vi.fn(),
+                replace: vi.fn(),
+            },
+        },
+        stubs: {
+            ...base.stubs,
+            RouterLink: { name: 'RouterLink', template: '<a><slot /></a>' },
+        },
     }
 }
 
@@ -466,7 +475,12 @@ describe('genericList', () => {
             const mockReset = vi.fn()
 
             mockUseQuery.mockReturnValue({
-                data: { value: { content: [], page: { totalElements: 0 } } },
+                data: {
+                    value: {
+                        content: [],
+                        page: { totalElements: 0 },
+                    },
+                },
                 status: { value: 'success' },
                 refetch: mockRefetch,
             })
@@ -556,7 +570,12 @@ describe('genericList', () => {
             mockUseQuery.mockReturnValue({
                 data: {
                     value: {
-                        content: [{ id: 1, items: ['item1', 'item2'] }],
+                        content: [
+                            {
+                                id: 1,
+                                items: ['item1', 'item2'],
+                            },
+                        ],
                         page: { totalElements: 1 },
                     },
                 },
@@ -616,7 +635,12 @@ describe('genericList', () => {
             mockUseQuery.mockReturnValue({
                 data: {
                     value: {
-                        content: [{ id: 1, status: { id: 'active' } }],
+                        content: [
+                            {
+                                id: 1,
+                                status: { id: 'active' },
+                            },
+                        ],
                         page: { totalElements: 1 },
                     },
                 },
@@ -651,7 +675,9 @@ describe('genericList', () => {
             mockUseQuery.mockReturnValue({
                 data: {
                     value: {
-                        content: [{ id: 1, image: 'base64string' }],
+                        content: [
+                            { id: 1, image: 'base64string' },
+                        ],
                         page: { totalElements: 1 },
                     },
                 },
@@ -708,7 +734,9 @@ describe('genericList', () => {
             mockUseQuery.mockReturnValue({
                 data: {
                     value: {
-                        content: [{ id: 1, description: 'A very long description text' }],
+                        content: [
+                            { id: 1, description: 'A very long description text' },
+                        ],
                         page: { totalElements: 1 },
                     },
                 },
@@ -778,7 +806,12 @@ describe('genericList', () => {
             const mockReset = vi.fn()
 
             mockUseQuery.mockReturnValue({
-                data: { value: { content: [], page: { totalElements: 0 } } },
+                data: {
+                    value: {
+                        content: [],
+                        page: { totalElements: 0 },
+                    },
+                },
                 status: { value: 'success' },
                 refetch: mockRefetch,
             })
@@ -834,7 +867,12 @@ describe('genericList', () => {
 
         it('should show loading when delete mutation is pending', () => {
             mockUseQuery.mockReturnValue({
-                data: { value: { content: [], page: { totalElements: 0 } } },
+                data: {
+                    value: {
+                        content: [],
+                        page: { totalElements: 0 },
+                    },
+                },
                 status: { value: 'success' },
                 refetch: vi.fn(),
             })
@@ -975,6 +1013,48 @@ describe('genericList', () => {
 
             const dataTable = wrapper.findComponent({ name: 'DataTable' })
             expect(dataTable.attributes('lazy')).toBe('true')
+        })
+    })
+
+    describe('load failure', () => {
+        function mountList(query: Record<string, any>) {
+            mockUseQuery.mockReturnValue({
+                refetch: vi.fn(),
+                ...query,
+            })
+            return mount(GenericList, {
+                props: {
+                    entityService: mockEntityService,
+                    settingsStoreSuffix: 'test',
+                    queryKey: 'test-query',
+                    visible: true,
+                },
+                global: createMountOptions(),
+            })
+        }
+
+        it('shows an error instead of a spinner when nothing could be loaded', () => {
+            const wrapper = mountList({
+                data: { value: undefined },
+                status: { value: 'error' },
+            })
+
+            expect(wrapper.text()).toContain('list_load_failed')
+            expect(wrapper.findComponent({ name: 'DataTable' }).attributes('loading')).toBe('false')
+        })
+
+        it('keeps the loaded rows when a refetch fails', () => {
+            const wrapper = mountList({
+                data: {
+                    value: {
+                        content: [],
+                        page: { totalElements: 0 },
+                    },
+                },
+                status: { value: 'error' },
+            })
+
+            expect(wrapper.text()).not.toContain('list_load_failed')
         })
     })
 })

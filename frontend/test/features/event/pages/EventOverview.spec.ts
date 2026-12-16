@@ -69,6 +69,7 @@ describe('eventOverview', () => {
         expect(wrapper.findAll('h2').map(e => e.text())).toEqual(['2026', '2025'])
         expect(names(wrapper)).toEqual(['Nebel-Cup', 'Kiefern-OL', 'Herbst-OL'])
         expect(wrapper.find('li a').attributes('href')).toBe('/de/event/2/results')
+        expect(wrapper.find('[role="status"]').text()).toBe('3 Wettkampf')
     })
 
     it('applies name, year and organisation from the URL', async () => {
@@ -80,7 +81,7 @@ describe('eventOverview', () => {
     it('says when the filters match nothing', async () => {
         const wrapper = await mountAt('/de/event?q=zzz')
 
-        expect(wrapper.text()).toContain('no_data_filtered')
+        expect(wrapper.find('[role="status"]').text()).toBe('labels.no_data_filtered')
     })
 
     it('shows an error when the list cannot be loaded', async () => {

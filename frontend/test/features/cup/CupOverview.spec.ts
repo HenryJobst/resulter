@@ -67,6 +67,7 @@ describe('cupOverview', () => {
         expect(wrapper.findAll('.cup-link').map(e => e.text())).toEqual(['Nebel-Cup 2026', 'NOR 2026', 'NOR 2025'])
         expect(wrapper.find('.cup-link').attributes('href')).toBe('/de/cup/results/3')
         expect(wrapper.find('.event-links a').attributes('href')).toBe('/de/event/results/7')
+        expect(wrapper.find('[role="status"]').text()).toBe('3 Cup')
     })
 
     it('shows an error when the list cannot be loaded', async () => {

@@ -83,6 +83,20 @@ const groups = computed(() => {
     return [...byYear]
 })
 
+// Read out by screen readers: the region exists from the start, only its text changes.
+const status = computed(() => {
+    if (eventsQuery.status.value === 'pending')
+        return t('messages.loading')
+    if (eventsQuery.isError.value && !eventsQuery.data.value)
+        return '' // the error message announces itself
+    const count = groups.value.reduce((sum, [, items]) => sum + items.length, 0)
+    if (count)
+        return `${count} ${t('labels.event', count)}`
+    return events.value.length
+        ? t('labels.no_data_filtered')
+        : t('labels.no_data')
+})
+
 function details(event: SportEvent) {
     const day = event.startTime
         ? new Date(event.startTime).toLocaleDateString(locale.value, { day: 'numeric', month: 'short' })
@@ -103,6 +117,9 @@ function clearFilters() {
 
 <template>
     <div class="max-w-3xl">
+        <p role="status" class="sr-only">
+            {{ status }}
+        </p>
         <div class="flex flex-wrap gap-2 mb-4">
             <InputText
                 v-model="search"

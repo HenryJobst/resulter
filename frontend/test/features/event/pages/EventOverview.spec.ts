@@ -1,6 +1,7 @@
 import { flushPromises, mount } from '@vue/test-utils'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { createMemoryHistory, createRouter } from 'vue-router'
+import { eventRouting } from '@/features/event/event-routing'
 import { eventService } from '@/features/event/services/event.service'
 import EventOverview from '@/features/event/widgets/EventOverview.vue'
 import { createGlobalMountOptions } from '../../../helpers/testSetup'
@@ -87,5 +88,13 @@ describe('eventOverview', () => {
         const wrapper = await mountAt('/de/event')
 
         expect(wrapper.text()).toContain('list_load_failed')
+    })
+})
+
+describe('event list route', () => {
+    it('is not rebuilt when a filter changes the query, so the search field keeps focus', () => {
+        const list = eventRouting[0].children.find(r => r.name === 'event-list')
+
+        expect(list?.meta?.keyByPath).toBe(true)
     })
 })

@@ -7,6 +7,7 @@ export const eventRouting = [
             {
                 path: '',
                 name: 'event-list',
+                meta: { keyByPath: true },
                 component: () => import('@/features/event/pages/EventList.vue'),
             },
             {

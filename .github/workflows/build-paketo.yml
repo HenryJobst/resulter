@@ -137,9 +137,6 @@ jobs:
           echo "IMAGE_NAME_BACKEND=${REPO,,}/backend" >> $GITHUB_ENV
           echo "IMAGE_NAME_FRONTEND=${REPO,,}/frontend" >> $GITHUB_ENV
 
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
-
       - name: Install pack CLI
         run: |
           curl -sSL "https://github.com/buildpacks/pack/releases/download/v0.40.2/pack-v0.40.2-linux.tgz" | sudo tar -C /usr/local/bin/ --no-same-owner -xzv pack
@@ -252,9 +249,6 @@ jobs:
         run: |
           echo "IMAGE_NAME_BACKEND=${REPO,,}/backend" >> $GITHUB_ENV
           echo "IMAGE_NAME_FRONTEND=${REPO,,}/frontend" >> $GITHUB_ENV
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v4
 
       - name: Install pack CLI
         run: |

@@ -1,6 +1,6 @@
 ---
 name: Resulter
-description: Orienteering results, readable at a glance like the board at the finish
+description: Orienteering results, readable at a glance like a posted result list
 colors:
   flag-orange: "#f97316"
   flag-orange-ink: "#c2410c"
@@ -79,11 +79,11 @@ components:
 
 ## Overview
 
-**Creative North Star: "The Results Board at the Finish"**
+**Creative North Star: "The Posted Result List"**
 
-People walk up to the board to find one name, one place, one time. The result list comes first: sober, quick to read, with decoration kept to the edges. White paper (or a dark slate at night), dark text, thin rules, and one orange that marks where to act or look.
+People look up one name, one place, one time, days after the race and at their leisure. The result list comes first: sober, quick to read, with decoration kept to the edges. White paper (or a dark slate at night), dark text, thin rules, and one orange that marks where to act or look.
 
-A serif for page headings gives the board a printed, club-event character; everything that is data or control is set in Manrope. Competitor views and organiser views share this vocabulary and differ in density and tools.
+A serif for page headings gives the list a printed, club-event character; everything that is data or control is set in Manrope. Competitor views and organiser views share this vocabulary and differ in density and tools.
 
 **Key Characteristics:**
 - Tables and lists carry the page.

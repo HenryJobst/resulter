@@ -4,11 +4,11 @@
 
 ## Überblick
 
-**Leitbild: „Der Aushang im Ziel“**
+**Leitbild: „Die ausgehängte Ergebnisliste“**
 
-Man tritt an den Aushang, um einen Namen, einen Platz, eine Zeit zu finden. Die Ergebnisliste steht an erster Stelle: nüchtern, schnell lesbar, Schmuck nur am Rand. Weißes Papier (nachts dunkles Schiefergrau), dunkle Schrift, dünne Linien und ein Orange, das zeigt, wo man handeln oder hinschauen soll.
+Man schlägt einen Namen, einen Platz, eine Zeit nach, Tage nach dem Lauf und in Ruhe. Die Ergebnisliste steht an erster Stelle: nüchtern, schnell lesbar, Schmuck nur am Rand. Weißes Papier (nachts dunkles Schiefergrau), dunkle Schrift, dünne Linien und ein Orange, das zeigt, wo man handeln oder hinschauen soll.
 
-Eine Serifenschrift für Seitenüberschriften gibt dem Aushang einen gedruckten Vereinscharakter; alle Daten und Bedienelemente stehen in Manrope. Ansichten für Läuferinnen, Läufer und Veranstalter teilen diese Sprache und unterscheiden sich in Dichte und Werkzeugen.
+Eine Serifenschrift für Seitenüberschriften gibt der Liste einen gedruckten Vereinscharakter; alle Daten und Bedienelemente stehen in Manrope. Ansichten für Läuferinnen, Läufer und Veranstalter teilen diese Sprache und unterscheiden sich in Dichte und Werkzeugen.
 
 **Merkmale:**
 - Tabellen und Listen tragen die Seite.

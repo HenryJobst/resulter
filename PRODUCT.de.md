@@ -23,6 +23,7 @@ Ein Ort für Orientierungslauf-Ergebnisse, der regionale Cup-Ranglisten, erweite
 
 ## Nutzungskontext
 
+- Ergebnisse stehen erst Tage nach dem Wettkampf online, niemand liest sie am Ziel. Besucher kommen wegen eines Wettkampfs oder wegen eines Cups; keines von beiden hat Vorrang.
 - Veranstalter importieren Ergebnisdateien im Format IOF XML, veröffentlichen dann die Ergebnisse, berechnen Cup-Punkte und schalten den Urkunden-Download je Wettkampf frei.
 - Regionale Cups und Ranglisten: Nebel-Cup, Kristall-Cup und Nord-Ost-Rangliste.
 - Anmeldung mit Rollen für die Verwaltungsfunktionen.

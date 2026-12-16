@@ -21,6 +21,7 @@ const columns: GenericListColumn[] = [
     {
         label: 'labels.name',
         field: 'name',
+        class: 'col-name',
         type: 'custom',
         sortable: true,
         filterable: true,
@@ -30,6 +31,7 @@ const columns: GenericListColumn[] = [
     {
         label: 'labels.date',
         field: 'startTime',
+        class: 'col-date',
         type: 'date',
         sortable: true,
         style: 'width: 14rem; max-width: 14rem;',
@@ -37,6 +39,7 @@ const columns: GenericListColumn[] = [
     {
         label: 'labels.organisation',
         field: 'organisations',
+        class: 'col-organisation',
         type: 'list',
         sortable: false,
         style: 'min-width: 15rem;',
@@ -44,6 +47,7 @@ const columns: GenericListColumn[] = [
     {
         label: 'labels.split_times',
         field: 'hasSplitTimes',
+        class: 'col-split',
         type: 'custom',
         sortable: false,
         style: 'width: 8rem; max-width: 8rem;',
@@ -181,6 +185,66 @@ const initialTableSettings: TableSettings = {
 :deep(.p-datatable-tbody > tr > td),
 :deep(.p-datatable-thead > tr > th) {
     white-space: nowrap;
+}
+
+/* One block per competition where the table would scroll sideways (it needs about 1040px) */
+:deep(.card) {
+    container-type: inline-size;
+}
+
+@container (max-width: 1039px) {
+    :deep(.p-datatable-table),
+    :deep(.p-datatable-thead),
+    :deep(.p-datatable-tbody) {
+        display: block;
+    }
+
+    :deep(.p-datatable-thead > tr),
+    :deep(.p-datatable-tbody > tr) {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    :deep(.p-datatable-thead > tr > th),
+    :deep(.p-datatable-tbody > tr > td) {
+        border: 0;
+        white-space: normal;
+    }
+
+    :deep(.p-datatable-tbody > tr) {
+        border-bottom: 1px solid var(--p-datatable-body-cell-border-color);
+        padding: 0.5rem 0;
+    }
+
+    /* Column widths are inline styles */
+    :deep(.col-name) {
+        order: -1;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+
+    :deep(.col-date),
+    :deep(.col-organisation),
+    :deep(.col-split) {
+        width: auto !important;
+        max-width: none !important;
+        min-width: 0 !important;
+    }
+
+    :deep(.col-actions) {
+        order: 1;
+        width: 100%;
+    }
+
+    /* Head keeps only what sorts or filters */
+    :deep(.p-datatable-thead .col-actions),
+    :deep(.p-datatable-thead .col-organisation),
+    :deep(.p-datatable-thead .col-split),
+    :deep(.p-datatable-thead > tr:nth-child(2) .col-date) {
+        display: none;
+    }
 }
 
 /* Dark Mode */

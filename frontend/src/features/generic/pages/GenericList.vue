@@ -331,7 +331,7 @@ const debouncedFilterInput = useDebounceFn((_filterModel: any, filterCallback: (
                 <!-- ... Action columns ... -->
                 <Column
                     v-if="slots.extra_row_actions || (props.changeable && (props.editEnabled || props.deleteEnabled))"
-                    class="text-left"
+                    class="col-actions text-left"
                     :header="t('labels.action', 2)"
                 >
                     <template #body="{ data }">

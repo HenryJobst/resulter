@@ -255,8 +255,8 @@ function setDetails(details: string) {
         </div>
 
         <!-- Footer -->
-        <footer class="flex justify-between items-center px-6 py-4 border-t border-adaptive bg-adaptive-secondary">
-            <div class="flex items-center gap-4">
+        <footer class="flex flex-wrap justify-between items-center gap-3 px-6 py-4 border-t border-adaptive bg-adaptive-secondary">
+            <div class="flex flex-wrap items-center gap-4">
                 <div class="text-sm text-adaptive-secondary">
                     {{ t('labels.frontend_version', { version: frontendVersion }) }}
                 </div>

@@ -84,6 +84,7 @@ const groups = computed(() => {
     font-size: 1.125rem;
     font-weight: 600;
     padding-block: 0.125rem;
+    color: var(--p-primary-color);
 }
 
 .event-links {
@@ -92,7 +93,6 @@ const groups = computed(() => {
     column-gap: 1.25rem;
     padding-left: 0.75rem;
     font-size: 0.875rem;
-    color: var(--p-text-muted-color);
 }
 
 .event-links a {

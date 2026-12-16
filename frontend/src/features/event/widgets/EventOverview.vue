@@ -161,7 +161,7 @@ function clearFilters() {
                         class="event-link"
                         :to="{ name: 'event-results', params: { id: event.id, locale: $route.params.locale } }"
                     >
-                        <span class="font-semibold">{{ event.name }}</span>
+                        <span class="event-name font-semibold">{{ event.name }}</span>
                         <span class="text-sm text-adaptive-secondary">{{ details(event) }}</span>
                     </router-link>
                 </li>
@@ -186,6 +186,10 @@ function clearFilters() {
     gap: 0.125rem;
     padding: 0.625rem 0.25rem;
     overflow-wrap: anywhere;
+}
+
+.event-name {
+    color: var(--p-primary-color);
 }
 
 .event-link:hover {

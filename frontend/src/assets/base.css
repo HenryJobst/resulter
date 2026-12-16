@@ -183,7 +183,7 @@
   z-index: 9999;
   padding: 0.5rem 1rem;
   border-radius: 0.25rem;
-  background: rgb(251 146 60);
+  background: rgb(194 65 12);
   color: #fff;
   font-weight: 600;
   text-decoration: none;
@@ -191,6 +191,19 @@
 
 .skip-link:focus {
   left: 0.5rem;
+}
+
+/* primeflex also defines .grid and, being unlayered, beats Tailwind's grid and margin utilities */
+:root .grid {
+    display: grid;
+    margin: revert-layer;
+}
+
+/* one clearly visible keyboard focus; the theme's own ring is barely visible */
+:focus-visible,
+.p-select:has(:focus-visible) {
+    outline: 2px solid var(--p-primary-color) !important;
+    outline-offset: 2px !important;
 }
 
 /* Typography enhancements */

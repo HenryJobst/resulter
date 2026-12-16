@@ -52,10 +52,15 @@ const groups = computed(() => {
                         class="cup-link"
                         :to="{ name: 'cup-results', params: { id: cup.id, locale: $route.params.locale } }"
                     >
-                        <span class="font-semibold">{{ cup.name }}</span>
-                        <!-- 0 would pick the singular, hence || 2 -->
-                        <span class="text-sm text-adaptive-secondary">{{ cup.events.length }} {{ t('labels.event', cup.events.length || 2) }}</span>
+                        {{ cup.name }}
                     </router-link>
+                    <ul v-if="cup.events.length" class="event-links" :aria-label="t('labels.event', 2)">
+                        <li v-for="event in cup.events" :key="event.id">
+                            <router-link :to="{ name: 'event-results', params: { id: event.id, locale: $route.params.locale } }">
+                                {{ event.name }}
+                            </router-link>
+                        </li>
+                    </ul>
                 </li>
             </ul>
         </section>
@@ -70,17 +75,32 @@ const groups = computed(() => {
 
 .cup-row {
     border-bottom: 1px solid var(--p-content-border-color);
-}
-
-.cup-link {
-    display: flex;
-    flex-direction: column;
-    gap: 0.125rem;
     padding: 0.625rem 0.25rem;
     overflow-wrap: anywhere;
 }
 
-.cup-link:hover {
+.cup-link {
+    display: block;
+    font-weight: 600;
+    padding-block: 0.125rem;
+}
+
+.event-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.25rem;
+    font-size: 0.875rem;
+}
+
+.event-links a {
+    display: inline-block;
+    padding-block: 0.25rem;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.cup-link:hover,
+.event-links a:hover {
     background: var(--p-content-hover-background);
 }
 </style>

@@ -12,6 +12,7 @@ async function mountList() {
         routes: [
             { path: '/:locale/cup', name: 'cup-list', component: empty },
             { path: '/:locale/cup/results/:id', name: 'cup-results', component: empty },
+            { path: '/:locale/event/results/:id', name: 'event-results', component: empty },
         ],
     })
     await router.push('/de/cup')
@@ -34,7 +35,7 @@ describe('cupOverview', () => {
         vi.restoreAllMocks()
     })
 
-    it('groups cups by year, newest first, each linked to its results', async () => {
+    it('groups cups by year, newest first, each cup and its competitions linked to their results', async () => {
         vi.spyOn(cupService, 'getAllUnpaged').mockResolvedValue([
             {
                 id: 1,
@@ -55,14 +56,17 @@ describe('cupOverview', () => {
                 name: 'Nebel-Cup 2026',
                 type: null,
                 year: 2026,
-                events: [],
+                events: [
+                    { id: 7, name: 'Nebel-Lauf 1' },
+                ],
             },
         ])
         const wrapper = await mountList()
 
         expect(wrapper.findAll('h2').map(e => e.text())).toEqual(['2026', '2025'])
-        expect(wrapper.findAll('li .font-semibold').map(e => e.text())).toEqual(['Nebel-Cup 2026', 'NOR 2026', 'NOR 2025'])
-        expect(wrapper.find('li a').attributes('href')).toBe('/de/cup/results/3')
+        expect(wrapper.findAll('.cup-link').map(e => e.text())).toEqual(['Nebel-Cup 2026', 'NOR 2026', 'NOR 2025'])
+        expect(wrapper.find('.cup-link').attributes('href')).toBe('/de/cup/results/3')
+        expect(wrapper.find('.event-links a').attributes('href')).toBe('/de/event/results/7')
     })
 
     it('shows an error when the list cannot be loaded', async () => {

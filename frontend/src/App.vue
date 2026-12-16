@@ -244,7 +244,8 @@ function setDetails(details: string) {
                 <ConfirmDialog />
                 <router-view v-slot="{ Component, route: currentRoute }">
                     <Transition name="route-fade" mode="out-in">
-                        <div :key="currentRoute.fullPath" class="route-fade-shell">
+                        <!-- a page that keeps state in the query must not be rebuilt on every change of it -->
+                        <div :key="currentRoute.meta.keyByPath ? currentRoute.path : currentRoute.fullPath" class="route-fade-shell">
                             <component :is="Component" />
                         </div>
                     </Transition>

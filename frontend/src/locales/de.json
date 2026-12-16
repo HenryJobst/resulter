@@ -23,6 +23,8 @@
         "roles": "Rollen"
     },
     "labels": {
+        "search_name_or_club": "Name oder Verein suchen",
+        "clear_search": "Suche löschen",
         "result_list": "Ergebnisliste",
         "no": "#",
         "logo": "Logo",
@@ -273,6 +275,8 @@
         "U": "U"
     },
     "messages": {
+        "no_search_hits": "Keine Treffer für „{query}“.",
+        "names_load_failed": "Die Namen konnten nicht geladen werden.",
         "results_load_failed": "Die Ergebnisse konnten nicht geladen werden.",
         "no_results": "Zu diesem Wettkampf gibt es keine Ergebnisse.",
         "new_cup": "Neuer Cup",

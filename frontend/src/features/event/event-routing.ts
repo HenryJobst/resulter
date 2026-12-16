@@ -29,6 +29,7 @@ export const eventRouting = [
                 path: ':id/results',
                 name: 'event-results',
                 props: true,
+                meta: { keyByPath: true },
                 component: () => import('@/features/event/pages/EventResults.vue'),
             },
             {
@@ -37,8 +38,12 @@ export const eventRouting = [
                 props: route => ({
                     id: route.params.id,
                     resultListId: route.params.resultListId,
-                    eventName: route.query.eventName ? String(route.query.eventName) : undefined,
-                    resultListLabel: route.query.resultListLabel ? String(route.query.resultListLabel) : undefined,
+                    eventName: route.query.eventName
+                        ? String(route.query.eventName)
+                        : undefined,
+                    resultListLabel: route.query.resultListLabel
+                        ? String(route.query.resultListLabel)
+                        : undefined,
                 }),
                 component: () => import('@/features/event/pages/SplitTimeAnalysis.vue'),
             },

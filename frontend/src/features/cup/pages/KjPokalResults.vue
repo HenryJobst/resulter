@@ -41,8 +41,9 @@ const raceIdToResultListId = computed(() => {
     const mapping = new Map<number, number>()
 
     eventResultsQueries.value.forEach((query) => {
-        if (query.data?.value?.resultLists) {
-            query.data.value.resultLists.forEach((rl) => {
+        // with useQueries, query.data is the object itself, not a ref
+        if (query.data?.resultLists) {
+            query.data.resultLists.forEach((rl) => {
                 if (rl.raceId) {
                     mapping.set(rl.raceId, rl.id)
                 }

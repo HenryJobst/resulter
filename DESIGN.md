@@ -116,7 +116,7 @@ Status colours (success, warn, danger, info) come from the OpenVue Lara severiti
 ### Named Rules
 **The White-on-Orange Rule.** White text sits only on Flag Orange Ink, never on Flag Orange (about 2.8:1, fails WCAG AA).
 
-**Current code:** the OpenVue preset maps primary to `orange-500` with white contrast text, so the active navigation item and primary buttons fail this rule. App CSS uses Tailwind gray neutrals while OpenVue surfaces use slate.
+**Current code:** App CSS uses Tailwind gray neutrals while OpenVue surfaces use slate.
 
 ## Typography
 

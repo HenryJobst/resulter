@@ -51,37 +51,9 @@ async function showErrorDetail(id: number) {
                     <h1 class="text-3xl font-bold text-adaptive mb-2">
                         {{ t('pages.start') }}
                     </h1>
-                    <p class="text-sm text-adaptive-secondary mb-3">
+                    <p class="text-sm text-adaptive-secondary">
                         {{ t('dashboard.welcome_message') }}
                     </p>
-                    <div class="hero-badges flex flex-wrap gap-2" aria-label="Dashboard highlights">
-                        <div
-                            class="hero-badge"
-                            role="button"
-                            tabindex="0"
-                            @click="navigateTo('event-list')"
-                            @keydown.enter.prevent="navigateTo('event-list')"
-                            @keydown.space.prevent="navigateTo('event-list')"
-                        >
-                            <span class="hero-badge-label">{{ t('dashboard.stats.events') }}</span>
-                            <span class="hero-badge-value">{{ statistics?.eventCount ?? '—' }}</span>
-                        </div>
-                        <div
-                            class="hero-badge"
-                            role="button"
-                            tabindex="0"
-                            @click="navigateTo('cup-list')"
-                            @keydown.enter.prevent="navigateTo('cup-list')"
-                            @keydown.space.prevent="navigateTo('cup-list')"
-                        >
-                            <span class="hero-badge-label">{{ t('dashboard.stats.cups') }}</span>
-                            <span class="hero-badge-value">{{ statistics?.cupCount ?? '—' }}</span>
-                        </div>
-                        <div class="hero-badge">
-                            <span class="hero-badge-label">{{ t('dashboard.stats.races') }}</span>
-                            <span class="hero-badge-value">{{ statistics?.raceCount ?? '—' }}</span>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -121,7 +93,7 @@ async function showErrorDetail(id: number) {
             </div>
 
             <!-- Statistics Cards -->
-            <div v-else-if="statistics" class="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
+            <div v-else-if="statistics" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
                 <!-- Event Count Card -->
                 <div
                     class="dashboard-card-click-target clickable"
@@ -296,14 +268,13 @@ async function showErrorDetail(id: number) {
         </div>
     </div>
 
-    <!-- Messages Section -->
-    <div class="messages-section mt-12">
+    <!-- Messages Section: only when there is something to report -->
+    <div v-if="errorStore.errorCount > 0" class="messages-section mt-12">
         <div class="flex items-center justify-between mb-4">
             <h2 class="text-2xl font-semibold text-adaptive">
                 {{ t('labels.message', 2) }}
             </h2>
             <Button
-                v-if="errorStore.errorCount > 0"
                 icon="pi pi-trash"
                 :label="t('labels.deleteAll')"
                 severity="danger"
@@ -313,18 +284,8 @@ async function showErrorDetail(id: number) {
             />
         </div>
 
-        <!-- No Messages State -->
-        <Card v-if="errorStore.errorCount === 0" class="no-messages-card text-center py-8">
-            <template #content>
-                <i class="pi pi-check-circle text-6xl no-messages-icon mb-4" />
-                <p class="text-lg text-adaptive-secondary">
-                    {{ t("messages.noMessages") }}
-                </p>
-            </template>
-        </Card>
-
         <!-- Error Messages -->
-        <div v-else class="flex flex-col gap-4">
+        <div class="flex flex-col gap-4">
             <Card v-for="error in errorStore.errors" :key="error.id" class="error-card">
                 <template #content>
                     <div class="flex items-start gap-4">
@@ -412,36 +373,6 @@ async function showErrorDetail(id: number) {
     transform: scale(1.05);
 }
 
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.35rem 0.7rem;
-    border-radius: 999px;
-    border: 1px solid rgba(251, 146, 60, 0.28);
-    background: rgba(251, 146, 60, 0.12);
-}
-
-.hero-badge[role='button'] {
-    cursor: pointer;
-}
-
-.hero-badge[role='button']:focus-visible {
-    outline: 2px solid rgba(251, 146, 60, 0.7);
-    outline-offset: 2px;
-}
-
-.hero-badge-label {
-    font-size: 0.75rem;
-    color: rgb(var(--text-secondary));
-}
-
-.hero-badge-value {
-    font-size: 0.85rem;
-    font-weight: 700;
-    color: rgb(var(--text-primary));
-}
-
 .hero-dot {
     display: inline-block;
     border-radius: 999px;
@@ -521,16 +452,6 @@ async function showErrorDetail(id: number) {
     transform: scale(1.1);
 }
 
-/* No Messages Card */
-.no-messages-card {
-    border: 1px solid rgba(251, 146, 60, 0.2);
-    background: linear-gradient(135deg, rgba(251, 146, 60, 0.02) 0%, transparent 100%);
-}
-
-.no-messages-icon {
-    color: rgb(251, 146, 60);
-}
-
 /* Error Cards */
 .error-card {
     border-left: 4px solid rgb(239, 68, 68);
@@ -567,11 +488,6 @@ async function showErrorDetail(id: number) {
         opacity: 0.2;
     }
 
-    .hero-badge {
-        border-color: rgba(251, 146, 60, 0.4);
-        background: rgba(251, 146, 60, 0.16);
-    }
-
     .dashboard-card {
         border-color: rgba(251, 146, 60, 0.2);
         background: linear-gradient(135deg, rgba(251, 146, 60, 0.05) 0%, transparent 100%);
@@ -589,15 +505,6 @@ async function showErrorDetail(id: number) {
 
     .dashboard-card:hover .stat-icon {
         background: rgba(251, 146, 60, 0.25);
-    }
-
-    .no-messages-card {
-        border-color: rgba(251, 146, 60, 0.2);
-        background: linear-gradient(135deg, rgba(251, 146, 60, 0.02) 0%, transparent 100%);
-    }
-
-    .no-messages-icon {
-        color: rgb(251, 146, 60);
     }
 }
 </style>

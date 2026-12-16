@@ -41,7 +41,7 @@ Statusfarben (Erfolg, Warnung, Gefahr, Info) kommen aus den Severities von OpenV
 ### Benannte Regeln
 **Regel Weiß auf Orange.** Weiße Schrift steht nur auf Flag Orange Ink, nie auf Flag Orange (etwa 2,8:1, verfehlt WCAG AA).
 
-**Heutiger Code:** Das OpenVue-Preset setzt die Primärfarbe auf `orange-500` mit weißer Kontrastschrift. Aktiver Menüpunkt und primäre Buttons verletzen damit die Regel. Das App-CSS nutzt die Grautöne „gray“ von Tailwind, die OpenVue-Flächen „slate“.
+**Heutiger Code:** Das App-CSS nutzt die Grautöne „gray“ von Tailwind, die OpenVue-Flächen „slate“.
 
 ## Typografie
 

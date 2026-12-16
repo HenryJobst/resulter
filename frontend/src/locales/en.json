@@ -264,7 +264,6 @@
         "delete_confirm_message": "Do you really want to delete this entry ({entity})? This cannot be undone.",
         "logout_confirm_header": "Sign out?",
         "logout_confirm_message": "Are you sure you want to sign out?",
-        "noMessages": "No messages",
         "no_split_times": "No split times available for this result list.",
         "no_data": "No data available.",
         "top_100_shown": "Showing top 100 runners only (segment limited for performance)",

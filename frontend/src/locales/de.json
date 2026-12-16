@@ -310,7 +310,6 @@
         "delete_confirm_message": "Soll dieser Eintrag ({entity}) wirklich gelöscht werden? Das lässt sich nicht rückgängig machen.",
         "logout_confirm_header": "Abmelden?",
         "logout_confirm_message": "Möchtest du dich wirklich abmelden?",
-        "noMessages": "Keine Meldungen",
         "no_split_times": "Keine Zwischenzeiten für diese Ergebnisliste verfügbar.",
         "no_data": "Keine Daten verfügbar.",
         "top_100_shown": "Nur die Top 100 Läufer werden angezeigt (Segment aus Performance-Gründen begrenzt)",

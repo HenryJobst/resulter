@@ -68,6 +68,13 @@ const MyPreset = definePreset(Lara, {
         },
         colorScheme: {
             light: {
+                // white text on orange-500 is only 2.8:1, orange-700 passes WCAG AA
+                primary: {
+                    color: '{primary.700}',
+                    contrastColor: '#ffffff',
+                    hoverColor: '{primary.800}',
+                    activeColor: '{primary.900}',
+                },
                 surface: {
                     0: '#ffffff',
                     50: '{slate.50}',
@@ -106,9 +113,15 @@ const MyPreset = definePreset(Lara, {
 function mergePrimeVueLocale(base: any, override: any) {
     if (!base)
         return override
-    const result = { ...base, ...override }
+    const result = {
+        ...base,
+        ...override,
+    }
     if (base.aria || override?.aria) {
-        result.aria = { ...(base.aria || {}), ...(override?.aria || {}) }
+        result.aria = {
+            ...(base.aria || {}),
+            ...(override?.aria || {}),
+        }
     }
     return result
 }
@@ -130,9 +143,16 @@ export function renderApp() {
         errorStore.addError(err)
         if (router.currentRoute.value.name !== 'start-page') {
             const routeLocale = router.currentRoute.value.params.locale
-            const activeLocale = typeof routeLocale === 'string' ? routeLocale : unref(i18n.global.locale)
-            const fallbackLocale = SUPPORT_LOCALES.includes(activeLocale) ? activeLocale : 'en'
-            router.push({ name: 'start-page', params: { locale: fallbackLocale } }).catch(() => {
+            const activeLocale = typeof routeLocale === 'string'
+                ? routeLocale
+                : unref(i18n.global.locale)
+            const fallbackLocale = SUPPORT_LOCALES.includes(activeLocale)
+                ? activeLocale
+                : 'en'
+            router.push({
+                name: 'start-page',
+                params: { locale: fallbackLocale },
+            }).catch(() => {
                 /* ignore to prevent error loop */
             })
         }

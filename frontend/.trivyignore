@@ -45,3 +45,12 @@ CVE-2026-84782
 # CVE in paketo-buildpacks/nginx helper binary compiled with Go 1.27.1. Fixed in Go 1.26.10/1.27.3.
 # Upstream: https://github.com/paketo-buildpacks/nginx/releases
 CVE-2026-111943
+
+# CVEs in Paketo buildpack helper binaries (cnb lifecycle launcher / paketo-buildpacks/nginx),
+# compiled with Go 1.27.4. Fixed in Go 1.26.12/1.27.5.
+# Upstream: https://github.com/paketo-buildpacks/nginx/releases
+CVE-2026-97044
+CVE-2026-97047
+CVE-2026-97048
+CVE-2026-97049
+CVE-2026-97053

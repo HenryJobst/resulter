@@ -7,6 +7,7 @@ import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 import { eventService } from '@/features/event/services/event.service'
+import EventOverview from '@/features/event/widgets/EventOverview.vue'
 import GenericList from '@/features/generic/pages/GenericList.vue'
 
 const authStore = useAuthStore()
@@ -73,7 +74,23 @@ const initialTableSettings: TableSettings = {
 </script>
 
 <template>
+    <div v-if="!authStore.isAdmin">
+        <h1 class="page-title">
+            {{ listLabel }}
+        </h1>
+        <Button
+            v-if="authStore.isAuthenticated"
+            as="router-link"
+            :to="{ name: 'event-import', params: { locale: $route.params.locale } }"
+            class="mb-3"
+            icon="pi pi-upload"
+            :label="t('labels.import')"
+            outlined
+        />
+        <EventOverview />
+    </div>
     <GenericList
+        v-else
         :entity-service="eventService"
         :query-key="queryKey"
         :list-label="listLabel"
@@ -81,7 +98,7 @@ const initialTableSettings: TableSettings = {
         router-prefix="event"
         :settings-store-suffix="settingStoreSuffix"
         :columns="columns"
-        :changeable="authStore.isAdmin"
+        changeable
         filter-display="row"
         :visible="true"
         :initial-table-settings="initialTableSettings"
@@ -113,7 +130,7 @@ const initialTableSettings: TableSettings = {
                 rounded
             />
         </template>
-        <template v-if="authStore.isAdmin" #extra_row_actions="{ value }">
+        <template #extra_row_actions="{ value }">
             <Button
                 v-tooltip="t('labels.results')"
                 as="router-link"
@@ -134,6 +151,11 @@ const initialTableSettings: TableSettings = {
     font-weight: 600;
     text-decoration: underline;
     text-underline-offset: 0.2em;
+}
+
+.page-title {
+    font-size: 1.875rem;
+    margin-bottom: 1rem;
 }
 
 /* Organisation Chip Styling */

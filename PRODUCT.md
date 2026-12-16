@@ -25,6 +25,7 @@ One place for orienteering results that combines regional cup rankings, advanced
 
 ## Operating Context
 
+- Results appear online days after the competition, so nobody reads them at the finish. Visitors come for a competition or for a cup; neither comes first.
 - Organisers import IOF XML result files, then publish results, calculate cup points and enable certificate download per event.
 - Regional cups and rankings: German Nebel-Cup, Kristall-Cup and North-East Ranking.
 - Sign-in with roles for management functions.

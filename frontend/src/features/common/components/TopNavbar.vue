@@ -38,7 +38,10 @@ function navigateTo(routeName: string) {
     if (mobileNavOpen.value) {
         closeMobileNav()
     }
-    router.push({ name: routeName, params: { locale: props.currentLocale } })
+    router.push({
+        name: routeName,
+        params: { locale: props.currentLocale },
+    })
 }
 
 function isActive(routeName: string) {
@@ -148,7 +151,7 @@ watch(mobileNavOpen, (isOpen) => {
 
 <template>
     <header class="top-navbar sticky top-0 z-50 border-b border-adaptive shadow-sm">
-        <div class="flex items-center justify-between h-16 px-4">
+        <div class="flex flex-wrap items-center justify-between gap-y-1 min-h-16 px-4 py-1">
             <!-- Left: Sidebar Toggle + Logo + Navigation -->
             <div class="flex items-center gap-2">
                 <Button
@@ -235,7 +238,7 @@ watch(mobileNavOpen, (isOpen) => {
             </div>
 
             <!-- Right: Login/Logout + Language -->
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 ml-auto">
                 <Button
                     v-if="!authStore.isAuthenticated"
                     :label="t('navigations.login')"

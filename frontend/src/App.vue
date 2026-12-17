@@ -269,7 +269,7 @@ function setDetails(details: string) {
                     {{ t('labels.login_user', { username: authStore.user.username }) }}
                 </div>
             </div>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-wrap items-center gap-x-3">
                 <a
                     href="#"
                     class="text-sm text-adaptive-secondary hover:text-primary-600 transition-smooth"

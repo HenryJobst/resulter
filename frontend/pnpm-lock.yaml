@@ -262,7 +262,7 @@ importers:
         version: 3.1.0(@vue/compiler-dom@3.5.48)(@vue/server-renderer@3.5.48)(vitest@5.1.2)(vue@3.5.48(typescript@6.0.3))
       vue-mess-detector:
         specifier: ^0.69.0
-        version: 0.69.0
+        version: 0.69.1
       vue-tsc:
         specifier: ^3.3.5
         version: 3.4.3(typescript@6.0.3)
@@ -3033,17 +3033,11 @@ packages:
   '@vue/compiler-sfc@3.5.42':
     resolution: {integrity: sha512-fkCAFB4okcAANGMThboWnScp/gzWjU0ZSkVnjTIiplmMDq2uq0tIB3j+xVu4rhv5rvOgBySCysudmbMd6xRRqw==}
 
-  '@vue/compiler-sfc@3.5.46':
-    resolution: {integrity: sha512-hjUvMxGh+QIgegwksfp6BRBYleE/a8veZHvTR6sa+o+bM4HU+WnrUZlhN0X+pDcsl8Lhwmbu72xPvLMk3XUwog==}
-
   '@vue/compiler-sfc@3.5.48':
     resolution: {integrity: sha512-rrjRGfB2DJ46s65ZY7dXjsxaG44inSUEemPYp06WibTFQib8+7lm/eRWuvg5eOT/8+xK/24CFKHg3nihJLvxFQ==}
 
   '@vue/compiler-ssr@3.5.42':
     resolution: {integrity: sha512-xmLk3wLkbizPAiLyomjgFFosf2ys9b5Ghb+oh/k2tnvipNz8OFrQOiTcWCzyK7MpBp9KkyGtfvgfLUivbmuGYA==}
-
-  '@vue/compiler-ssr@3.5.46':
-    resolution: {integrity: sha512-qebChL3aP0m1k+TlSf+fZWvOwAf3flBCi5o+n01ykR3DX4mTIWheFltmoiQ12+z66/4cGeXqbB2P7sPWkGhQNQ==}
 
   '@vue/compiler-ssr@3.5.48':
     resolution: {integrity: sha512-rxudMgbXZf8jf0/mUsCtEZd8i/M12aaShdDArimKTMq52saExdGsCR33yt7ylSJHwDFVF3WZp/IGnfRCAMFN1Q==}
@@ -5963,8 +5957,8 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  vue-mess-detector@0.69.0:
-    resolution: {integrity: sha512-mlmIQHpoya4w+One6kJkGauoAayC7FRmJtkVNAv9cj0I25puTSKRL0DBIXFHFjRuHn8hU3fFXXKhOD+51FOOzg==}
+  vue-mess-detector@0.69.1:
+    resolution: {integrity: sha512-NLQV65sSC7GVy4kFNLqQlQ2Dac1+PCIFWdpD+eWdweel3lXTVeg5L1AaaQcZ/c4A+F3bc5HtgLxrF3r3Dm26MQ==}
     engines: {node: ^20.19.0 || ^22.12.0 || >=23}
     hasBin: true
 
@@ -9014,18 +9008,6 @@ snapshots:
       postcss: 8.5.35
       source-map-js: 1.2.2
 
-  '@vue/compiler-sfc@3.5.46':
-    dependencies:
-      '@babel/parser': 7.29.13
-      '@vue/compiler-core': 3.5.46
-      '@vue/compiler-dom': 3.5.46
-      '@vue/compiler-ssr': 3.5.46
-      '@vue/shared': 3.5.46
-      estree-walker: 2.0.2
-      magic-string: 0.30.21
-      postcss: 8.5.35
-      source-map-js: 1.2.4
-
   '@vue/compiler-sfc@3.5.48':
     dependencies:
       '@babel/parser': 7.29.13
@@ -9042,11 +9024,6 @@ snapshots:
     dependencies:
       '@vue/compiler-dom': 3.5.42
       '@vue/shared': 3.5.42
-
-  '@vue/compiler-ssr@3.5.46':
-    dependencies:
-      '@vue/compiler-dom': 3.5.46
-      '@vue/shared': 3.5.46
 
   '@vue/compiler-ssr@3.5.48':
     dependencies:
@@ -12252,9 +12229,9 @@ snapshots:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.48(typescript@6.0.3)
 
-  vue-mess-detector@0.69.0:
+  vue-mess-detector@0.69.1:
     dependencies:
-      '@vue/compiler-sfc': 3.5.46
+      '@vue/compiler-sfc': 3.5.48
       cli-table3: 0.6.5
       html-tags: 5.1.0
       magic-regexp: 0.10.0

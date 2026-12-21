@@ -4,7 +4,7 @@
 
 **Deutsch** · [English](README.md)
 
-[![version](https://img.shields.io/badge/version-4.14.9-blue)]()
+[![version](https://img.shields.io/badge/version-4.14.10-blue)]()
 [![license](https://img.shields.io/badge/license-CC%20BY--NC--ND%204.0-blue)](https://creativecommons.org/licenses/by-nc-nd/4.0/)
 [![code style](https://antfu.me/badge-code-style.svg)](https://github.com/antfu/eslint-config)
 

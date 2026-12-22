@@ -77,7 +77,7 @@ echo ""
 
 pack build "${FULL_IMAGE}" \
     --builder paketobuildpacks/builder-jammy-base \
-    --buildpack paketo-buildpacks/nginx \
+    --buildpack paketo-buildpacks/nginx@1.5.0 \
     --env BP_WEB_SERVER=nginx \
     --env BP_WEB_SERVER_ROOT=dist \
     --env BP_NGINX_CONF_FILE=default.conf \

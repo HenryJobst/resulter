@@ -118,7 +118,7 @@ importers:
         version: 10.0.0(@typescript-eslint/typescript-estree@8.75.0(supports-color@7.2.0)(typescript@6.0.3))(@typescript-eslint/utils@8.75.0(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@unocss/eslint-plugin@66.13.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3))(@vue/compiler-sfc@3.5.48)(eslint-plugin-format@2.0.1(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0)))(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(supports-color@7.2.0)(typescript@6.0.3)(vitest@5.1.2)
       '@intlify/unplugin-vue-i18n':
         specifier: ^11.2.3
-        version: 11.2.9(supports-color@7.2.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0))(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
+        version: 11.2.10(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0))(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
       '@nx/eslint':
         specifier: 22.7.5
         version: 22.7.5(@babel/traverse@7.29.7(supports-color@7.2.0))(@zkochan/js-yaml@0.0.7)(eslint@10.16.0(jiti@2.7.0)(supports-color@7.2.0))(nx@23.3.0)(supports-color@7.2.0)
@@ -1336,8 +1336,8 @@ packages:
   '@internationalized/number@3.6.8':
     resolution: {integrity: sha512-8UmMFia46DUt+k97zKd9fKWXcWHR+k8ae3eYzILETuT2KbIvLyOfac7zesw+sJdRAAZ7Q9pM1Mk22aXp2LD0Ig==}
 
-  '@intlify/bundle-utils@11.2.9':
-    resolution: {integrity: sha512-az3B7BoZHjekNbOrf3IB3CjS17YDW3zbiRhYI7wHOTogrr2kdG4OptJSQ30rIhnWcEnSScPUznK0y2Q+ta43AQ==}
+  '@intlify/bundle-utils@11.2.10':
+    resolution: {integrity: sha512-RGTlB9+q/E3fnFV1fX/vXhnFcsScUYN9JRG/79ITT9It6+S1uRZjAicy8a/5Q4xkTG+Ry3y2K6LPo3knsSYn4Q==}
     engines: {node: '>= 22.13'}
     peerDependencies:
       petite-vue-i18n: '*'
@@ -1356,20 +1356,20 @@ packages:
     resolution: {integrity: sha512-93Uijm7EEqstbWZi6l/JY4/p2OcZRFWFYyhWSeP0xQTniNGaM7qxz6VBNQq0VI1kdh7qpivw/bjD9wmYAAwECA==}
     engines: {node: '>= 22'}
 
-  '@intlify/message-compiler@11.4.24':
-    resolution: {integrity: sha512-RrA+avo7TIUI4RXh410RbZ8L5W9J/clVOesrjvBQXb/zzHadwW1ZoKRJAYZb6F8mHkt3CpmZwD73FVykT8QDiA==}
-    engines: {node: '>= 22'}
-
   '@intlify/message-compiler@11.4.29':
     resolution: {integrity: sha512-BMTdf0GF4pqjqfyjWbJCP5SqzjYMy0XEjXgWYt6jboihuAU+RF0ZoUFWSYwsbeLBDPxVSM54w5PEVhHZGvcPVA==}
+    engines: {node: '>= 22'}
+
+  '@intlify/message-compiler@11.5.3':
+    resolution: {integrity: sha512-atE/3oXG86d8VVZHeD/8X9mFH2uGxxQ8vqIXmTtVvK1ywrvcWzzlobOHO6cA8SoqBDbvp3d0buqjJk1Wk9d2jw==}
     engines: {node: '>= 22'}
 
   '@intlify/shared@11.4.25':
     resolution: {integrity: sha512-Q60EqIc54FZHxMNgsud9FwQywPwhCzcB02OTfD8s4popoZn6AV24sV8MQkDzBb0Ll27v3YBp4KGwbbjnEsFEag==}
     engines: {node: '>= 22'}
 
-  '@intlify/unplugin-vue-i18n@11.2.9':
-    resolution: {integrity: sha512-YiOiGjktjvF2o7o1+X7EJRTp1ruyG0OmcPMWTFX0OU7ALio3Kij0iLWtSIlZ/ofRSaLmTKRhcPvKmIkFlvfhZg==}
+  '@intlify/unplugin-vue-i18n@11.2.10':
+    resolution: {integrity: sha512-YTnQtnkuqsTK3iKBJXmyDk5xbhc1o3MDSVvOGPKhnDdVzBEkZAZG/Cr95sPetKTTtb4BhixaVs/qu7Urp4MTpg==}
     engines: {node: '>= 22.13'}
     peerDependencies:
       petite-vue-i18n: '*'
@@ -2313,15 +2313,6 @@ packages:
 
   '@rollup/plugin-dynamic-import-vars@2.2.0':
     resolution: {integrity: sha512-yOYz1EjY5TeyIHqer8cXoc1JoQhvy6WVspWMyBF25POYKo+IHsGnD8g04pwa6CApQ/5Cfpy1+XncJoFmCekhCw==}
-    engines: {node: '>=14.0.0'}
-    peerDependencies:
-      rollup: '>=4.59.0'
-    peerDependenciesMeta:
-      rollup:
-        optional: true
-
-  '@rollup/pluginutils@5.4.0':
-    resolution: {integrity: sha512-MfPp06CjRLfXQ3wY0R8vJDYBy/MvVcc9OulEfR0B8Iv9ko+GCNaRZ+EpJYFl27LhKsZK0o420sYCRHCjfCgeUg==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
       rollup: '>=4.59.0'
@@ -3970,10 +3961,6 @@ packages:
     resolution: {integrity: sha512-7p3DrVEIopW1B1avAGLuCSh1jubc01H2JHc8B4qqGblmg5gI9yumBgACjWo4JlIc04ufug4xJ3SQI8HkS/Rgzw==}
     engines: {node: ^20.19.0 || ^22.13.0 || >=24}
 
-  espree@9.6.1:
-    resolution: {integrity: sha512-oruZaFkjorTpF32kDSI5/75ViwGeZginGGy2NoOSg3Q9bnwlnmDm4HLnkl0RE3n+njDXR037aY1+x58Z/zFdwQ==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
-
   esprima@4.0.1:
     resolution: {integrity: sha512-eGuFFw7Upda+g4p+QHvnW0RyTX/SVeJBDM/gCtMARO0cLuT2HcEKnTPvhjV6aGeqrCB/sbNop0Kszm0jsaWU4A==}
     engines: {node: '>=4'}
@@ -4446,10 +4433,6 @@ packages:
     resolution: {integrity: sha512-XmOWe7eyHYH14cLdVPoyg+GOH3rYX++KpzrylJwSW98t3Nk+U8XOl8FWKOgwtzdb8lXGf6zYwDUzeHMWfxasyg==}
     engines: {node: '>=6'}
     hasBin: true
-
-  jsonc-eslint-parser@2.4.2:
-    resolution: {integrity: sha512-1e4qoRgnn448pRuMvKGsFFymUCquZV0mpGgOyIKNgD3JVDTsVJyRBGH/Fm0tBb8WsWGgmB1mDe6/yJMQM37DUA==}
-    engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
 
   jsonc-eslint-parser@3.2.0:
     resolution: {integrity: sha512-fjACeZ2chy9tiBakt5nU5SZhzk385pkSSfmhVvS13o4gqGiHVCNJXTNve8kqMeKv7A0L50mdaNUb7T8s+Egrnw==}
@@ -5429,10 +5412,6 @@ packages:
     resolution: {integrity: sha512-KGj/8Y43x35aZVDtt+J4mK1hoLGHULMYfSkODJNQjNDC3oW1PqPoxMwo0pLUsWM/UEGzON/NxeHywEfNXNP3Vw==}
     engines: {node: '>=0.10.0'}
 
-  source-map-js@1.2.4:
-    resolution: {integrity: sha512-J7ZjMvHd9O1fcT/5V09QWaaSl2BbWx3F6O08spde82Namf9UB0GxRVIPiNbVsdKkoizHiSpTodo3vp2bAy91MA==}
-    engines: {node: '>=6.0.0'}
-
   source-map-js@1.3.0:
     resolution: {integrity: sha512-pdUVfIWcK0kCgK831ibqkZDcL7I9zljjOu0TQFnA+fiQ6y1CYqYB7RkTOHHO45FGMg5P/Mvk/+4ToQ7gAYAL5Q==}
     engines: {node: '>=6.0.0'}
@@ -6082,10 +6061,6 @@ packages:
 
   yallist@3.1.1:
     resolution: {integrity: sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==}
-
-  yaml-eslint-parser@1.3.2:
-    resolution: {integrity: sha512-odxVsHAkZYYglR30aPYRY4nUGJnoJ2y1ww2HDvZALo0BDETv9kWbi16J52eHs+PWRNmF4ub6nZqfVOeesOvntg==}
-    engines: {node: ^14.17.0 || >=16.0.0}
 
   yaml-eslint-parser@2.1.0:
     resolution: {integrity: sha512-1zo9KRfp6vIAXBEhWAz09ex3hUwh3T+/6dGbGteHvNseA0Uk4FgQnPES55klZ6cDzSy9FpgKS0D/CoLUvCCj4w==}
@@ -7303,15 +7278,15 @@ snapshots:
     dependencies:
       '@swc/helpers': 0.5.23
 
-  '@intlify/bundle-utils@11.2.9(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))':
+  '@intlify/bundle-utils@11.2.10(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))':
     dependencies:
-      '@intlify/message-compiler': 11.4.24
+      '@intlify/message-compiler': 11.5.3
       '@intlify/shared': 11.4.25
       acorn: 8.18.0
       esbuild: 0.28.2
-      jsonc-eslint-parser: 2.4.2
-      source-map-js: 1.2.4
-      yaml-eslint-parser: 1.3.2
+      jsonc-eslint-parser: 3.3.0
+      source-map-js: 1.3.0
+      yaml-eslint-parser: 2.1.0
     optionalDependencies:
       vue-i18n: 11.4.29(vue@3.5.48(typescript@6.0.3))
 
@@ -7326,36 +7301,44 @@ snapshots:
       '@intlify/core-base': 11.4.29
       '@intlify/shared': 11.4.25
 
-  '@intlify/message-compiler@11.4.24':
+  '@intlify/message-compiler@11.4.29':
     dependencies:
       '@intlify/shared': 11.4.25
-      source-map-js: 1.2.4
+      source-map-js: 1.3.0
 
-  '@intlify/message-compiler@11.4.29':
+  '@intlify/message-compiler@11.5.3':
     dependencies:
       '@intlify/shared': 11.4.25
       source-map-js: 1.3.0
 
   '@intlify/shared@11.4.25': {}
 
-  '@intlify/unplugin-vue-i18n@11.2.9(supports-color@7.2.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0))(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
+  '@intlify/unplugin-vue-i18n@11.2.10(esbuild@0.28.2)(rolldown@1.5.1)(supports-color@7.2.0)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0))(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
-      '@intlify/bundle-utils': 11.2.9(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))
+      '@intlify/bundle-utils': 11.2.10(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))
       '@intlify/shared': 11.4.25
       '@intlify/vue-i18n-extensions': 9.1.0(@intlify/shared@11.4.25)(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))
-      '@rollup/pluginutils': 5.4.0
+      '@rollup/pluginutils': 5.6.1
       debug: 4.4.3(supports-color@7.2.0)
       pathe: 2.0.3
       picocolors: 1.1.1
       tinyglobby: 0.2.17
-      unplugin: 2.3.11
+      unplugin: 3.7.0(esbuild@0.28.2)(rolldown@1.5.1)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0))
       vue: 3.5.48(typescript@6.0.3)
     optionalDependencies:
       vite: 8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(sass@1.109.0)(yaml@2.9.0)
       vue-i18n: 11.4.29(vue@3.5.48(typescript@6.0.3))
     transitivePeerDependencies:
+      - '@farmfe/core'
+      - '@rsbuild/core'
+      - '@rspack/core'
+      - bun-types-no-globals
+      - esbuild
+      - rolldown
       - rollup
       - supports-color
+      - unloader
+      - webpack
 
   '@intlify/vue-i18n-extensions@9.1.0(@intlify/shared@11.4.25)(vue-i18n@11.4.29(vue@3.5.48(typescript@6.0.3)))(vue@3.5.48(typescript@6.0.3))':
     dependencies:
@@ -8065,12 +8048,6 @@ snapshots:
       estree-walker: 2.0.2
       fast-glob: 3.3.3
       magic-string: 0.30.21
-
-  '@rollup/pluginutils@5.4.0':
-    dependencies:
-      '@types/estree': 1.0.9
-      estree-walker: 2.0.2
-      picomatch: 4.0.7
 
   '@rollup/pluginutils@5.6.1':
     dependencies:
@@ -10030,12 +10007,6 @@ snapshots:
       acorn-jsx: 5.3.2(acorn@8.18.0)
       eslint-visitor-keys: 5.0.1
 
-  espree@9.6.1:
-    dependencies:
-      acorn: 8.18.0
-      acorn-jsx: 5.3.2(acorn@8.18.0)
-      eslint-visitor-keys: 3.4.3
-
   esprima@4.0.1: {}
 
   esquery@1.7.0:
@@ -10453,13 +10424,6 @@ snapshots:
   json-stable-stringify-without-jsonify@1.0.1: {}
 
   json5@2.2.3: {}
-
-  jsonc-eslint-parser@2.4.2:
-    dependencies:
-      acorn: 8.18.0
-      eslint-visitor-keys: 3.4.3
-      espree: 9.6.1
-      semver: 7.8.5
 
   jsonc-eslint-parser@3.2.0:
     dependencies:
@@ -11734,8 +11698,6 @@ snapshots:
 
   source-map-js@1.2.2: {}
 
-  source-map-js@1.2.4: {}
-
   source-map-js@1.3.0: {}
 
   source-map-support@0.5.19:
@@ -12341,11 +12303,6 @@ snapshots:
   y18n@5.0.8: {}
 
   yallist@3.1.1: {}
-
-  yaml-eslint-parser@1.3.2:
-    dependencies:
-      eslint-visitor-keys: 3.4.3
-      yaml: 2.9.0
 
   yaml-eslint-parser@2.1.0:
     dependencies:

@@ -39,15 +39,15 @@ async function showErrorDetail(id: number) {
     <!-- Hero Section -->
     <div class="hero-section mb-6">
         <div class="hero-content flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div class="hero-main flex items-center gap-6">
+            <div class="hero-main flex flex-wrap items-center gap-x-6 gap-y-3">
                 <img
-                    alt="Resulter Logo"
+                    alt=""
                     class="hero-logo"
                     src="@/assets/Logo_Resulter_400px.webp"
                     width="120"
                     height="119"
                 >
-                <div>
+                <div class="min-w-0" style="flex: 1 1 min(12rem, 100%)">
                     <h1 class="text-3xl font-bold text-adaptive mb-2">
                         {{ t('pages.start') }}
                     </h1>
@@ -105,8 +105,8 @@ async function showErrorDetail(id: number) {
                 >
                     <Card class="dashboard-card">
                         <template #content>
-                            <div class="flex items-center justify-between">
-                                <div class="flex flex-col gap-2 mr-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-col gap-2 min-w-0">
                                     <div class="text-sm font-medium text-adaptive-secondary">
                                         {{ t('dashboard.stats.events') }}
                                     </div>
@@ -133,8 +133,8 @@ async function showErrorDetail(id: number) {
                 >
                     <Card class="dashboard-card">
                         <template #content>
-                            <div class="flex items-center justify-between">
-                                <div class="flex flex-col gap-2 mr-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-col gap-2 min-w-0">
                                     <div class="text-sm font-medium text-adaptive-secondary">
                                         {{ t('dashboard.stats.cups') }}
                                     </div>
@@ -162,8 +162,8 @@ async function showErrorDetail(id: number) {
                 >
                     <Card class="dashboard-card">
                         <template #content>
-                            <div class="flex items-center justify-between">
-                                <div class="flex flex-col gap-2 mr-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-col gap-2 min-w-0">
                                     <div class="text-sm font-medium text-adaptive-secondary">
                                         {{ t('dashboard.stats.persons') }}
                                     </div>
@@ -191,8 +191,8 @@ async function showErrorDetail(id: number) {
                 >
                     <Card class="dashboard-card">
                         <template #content>
-                            <div class="flex items-center justify-between">
-                                <div class="flex flex-col gap-2 mr-3">
+                            <div class="flex flex-wrap items-center justify-between gap-3">
+                                <div class="flex flex-col gap-2 min-w-0">
                                     <div class="text-sm font-medium text-adaptive-secondary">
                                         {{ t('dashboard.stats.organisations') }}
                                     </div>
@@ -211,8 +211,8 @@ async function showErrorDetail(id: number) {
                 <!-- Split Time Count Card -->
                 <Card class="dashboard-card">
                     <template #content>
-                        <div class="flex items-center justify-between">
-                            <div class="flex flex-col gap-2 mr-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-col gap-2 min-w-0">
                                 <div class="text-sm font-medium text-adaptive-secondary">
                                     {{ t('dashboard.stats.split_times') }}
                                 </div>
@@ -230,8 +230,8 @@ async function showErrorDetail(id: number) {
                 <!-- Race Count Card -->
                 <Card class="dashboard-card">
                     <template #content>
-                        <div class="flex items-center justify-between">
-                            <div class="flex flex-col gap-2 mr-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-col gap-2 min-w-0">
                                 <div class="text-sm font-medium text-adaptive-secondary">
                                     {{ t('dashboard.stats.races') }}
                                 </div>
@@ -249,8 +249,8 @@ async function showErrorDetail(id: number) {
                 <!-- Certificate Count Card -->
                 <Card class="dashboard-card">
                     <template #content>
-                        <div class="flex items-center justify-between">
-                            <div class="flex flex-col gap-2 mr-3">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div class="flex flex-col gap-2 min-w-0">
                                 <div class="text-sm font-medium text-adaptive-secondary">
                                     {{ t('dashboard.stats.certificates') }}
                                 </div>
@@ -436,6 +436,7 @@ async function showErrorDetail(id: number) {
 
 /* Stat Icons */
 .stat-icon {
+    flex-shrink: 0;
     width: 64px;
     height: 64px;
     border-radius: 12px;
